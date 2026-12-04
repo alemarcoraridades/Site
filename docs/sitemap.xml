@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://alemarcoraridades.com/</loc>
-  </url>
+  <url><loc>https://alemarcoraridades.com/</loc></url>
+  <url><loc>https://alemarcoraridades.com/apps/</loc></url>
+  <url><loc>https://alemarcoraridades.com/finder/</loc></url>
+  <url><loc>https://alemarcoraridades.com/motor/</loc></url>
+  <url><loc>https://alemarcoraridades.com/classics/</loc></url>
+  <url><loc>https://alemarcoraridades.com/ebooks/</loc></url>
+  <url><loc>https://alemarcoraridades.com/audiobook/</loc></url>
+  <url><loc>https://alemarcoraridades.com/en/</loc></url>
+  <url><loc>https://alemarcoraridades.com/en/apps/</loc></url>
+  <url><loc>https://alemarcoraridades.com/en/finder/</loc></url>
+  <url><loc>https://alemarcoraridades.com/en/motor/</loc></url>
+  <url><loc>https://alemarcoraridades.com/en/classics/</loc></url>
+  <url><loc>https://alemarcoraridades.com/en/ebooks/</loc></url>
+  <url><loc>https://alemarcoraridades.com/en/audiobook/</loc></url>
 </urlset>

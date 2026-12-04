@@ -21,7 +21,7 @@ import {
 import themeColors from './styles/colors';
 import fonts from './styles/fonts'; 
 import './styles/typography.css';
-import Privacidade from "./pages/Privacidade"; 
+import { parsePath, pageUrl, type View } from './seo';
 
 
 
@@ -38,9 +38,9 @@ const translations = {
     },
     hero: {
       title: "AleMarco Raridades",
-      subtitle: ".. Se a razão nos movesse, não haveriam motivos para estarmos aqui",
+      subtitle: ".. Se a razão nos movesse, não haveria motivos para estarmos aqui",
       description: "Quando pensamos em algo nostálgico, a primeira coisa que nos vem à mente são as memórias de infância",
-      fullDescription: "Quando pensamos em algo nostálgico, a primeira coisa que nos vem à mente são as memórias de infância.\nAlgumas vezes, de forma involuntária, parei para pensar como uma fase tão curta da vida poderia trazer tantos sentimentos e significados.\nTalvez, seja pela pureza que a infância nos traz como primeira experiencia de mundo. Nesta fase, somos um livro em branco, ansiosos para escrever uma bela história.\nTalvez, pelo propósito do Criador em nos enviar o mais próximo possível da divindade, mesmo sabendo que depois, o mundo irá tentar nos transformar no que não é Divino.\nDe uma forma ou de outra, quando trazemos um gosto ou um desejo desta fase, todas as coisas fazem mais sentido, mesmo não sendo racional aos olhos do mundo.\nA paixão por carros é fruto desta nascente da infância, genuína, cristalina e sem preocupações com os ruídos do mundo.\nQuem tem o privilégio desta sensação, não precisa procurar razões para explicar ou entender. Simplesmente Vive!\nAs histórias podem até ser parecidas mas, para cada um, ela tem um significado próprio.\nOs carros não são apenas máquinas criadas pela engenharia moderna. São verdadeiras capsulas do tempo que nos permitem viajar em nossos pensamentos direto para aquela época.\nEles são as chaves de acesso aos pensamentos e as emoções que estão escondidos em nós.\nE nesta dualidade entre o passado e o futuro que revivemos no presente, o que existe de mais especial em nós, Entusiastas do Antigomobilismo",
+      fullDescription: "Quando pensamos em algo nostálgico, a primeira coisa que nos vem à mente são as memórias de infância.\nAlgumas vezes, de forma involuntária, parei para pensar como uma fase tão curta da vida poderia trazer tantos sentimentos e significados.\nTalvez, seja pela pureza que a infância nos traz como primeira experiência de mundo. Nesta fase, somos um livro em branco, ansiosos para escrever uma bela história.\nTalvez, pelo propósito do Criador em nos enviar o mais próximo possível da divindade, mesmo sabendo que depois, o mundo irá tentar nos transformar no que não é Divino.\nDe uma forma ou de outra, quando trazemos um gosto ou um desejo desta fase, todas as coisas fazem mais sentido, mesmo não sendo racional aos olhos do mundo.\nA paixão por carros é fruto desta nascente da infância, genuína, cristalina e sem preocupações com os ruídos do mundo.\nQuem tem o privilégio desta sensação, não precisa procurar razões para explicar ou entender. Simplesmente Vive!\nAs histórias podem até ser parecidas mas, para cada um, ela tem um significado próprio.\nOs carros não são apenas máquinas criadas pela engenharia moderna. São verdadeiras cápsulas do tempo que nos permitem viajar em nossos pensamentos direto para aquela época.\nEles são as chaves de acesso aos pensamentos e as emoções que estão escondidos em nós.\nÉ nesta dualidade entre o passado e o futuro que revivemos no presente, o que existe de mais especial em nós, Entusiastas do Antigomobilismo",
       cta: "Explorar Produtos",
       readMore: "Leia Mais",
       readLess: "Ler Menos",
@@ -135,7 +135,7 @@ const translations = {
 
 
     ebooks: { 
-      title:"Nossos eBooks reunem anos de conhecimento | e experiência prática",
+      title:"Nossos eBooks reúnem anos de conhecimento | e experiência prática",
       message_avaliacao:"O guia completo para iniciantes avaliarem carros antigos com segurança",
       button_avaliacao: "Quero avaliar meu próximo carro Antigo",
       message_manutencao:"Faça a manutenção do seu Motor Ap de forma descomplicada",
@@ -151,7 +151,7 @@ const translations = {
       
     gallery: {
       title: "Raridades que já passaram pelas nossas mãos",
-      subtitle: "Conheça as jóias da coleção clássica brasileira",
+      subtitle: "Conheça as joias da coleção clássica brasileira",
       items: [
         {
           title: "VW Golf GLX",
@@ -162,7 +162,7 @@ const translations = {
         {
           title: "VW Parati Surf",
           year: "1995",
-          description: "Exemplar raro desta séria especial com apenas 95 mil km",
+          description: "Exemplar raro desta série especial com apenas 95 mil km",
           image: "/raridades/Parati_Surf.jpg"
         },
         {
@@ -211,12 +211,12 @@ const translations = {
         {
           name: "João V.",
           role: "Entusiasta",
-          text: "Ativei o painer inteligente para o meu Gol Quadrado 1.8 Ap. Simplesmente espetacular como ele faz o controle das manutenções e alertas. O Diagnótico rápido já me salvou duas vezes de ir ao mecânico. Sensacional!"
+          text: "Ativei o painel inteligente para o meu Gol Quadrado 1.8 Ap. Simplesmente espetacular como ele faz o controle das manutenções e alertas. O Diagnóstico rápido já me salvou duas vezes de ir ao mecânico. Sensacional!"
         },
         {
           name: "Felipe F.",
           role: "Entusiasta",
-          text: "Eu tenho um Gol CL 1.6 CHT. Sempre quiz colocar o painel do Gol GTI. Agora que instalei o Alemarco Motor, ele tem uma réplica deste odômetro que marca 240 km/h por GPS. Muito Bacana!"
+          text: "Eu tenho um Gol CL 1.6 CHT. Sempre quis colocar o painel do Gol GTI. Agora que instalei o Alemarco Motor, ele tem uma réplica deste odômetro que marca 240 km/h por GPS. Muito Bacana!"
         },
       ]
     },
@@ -454,14 +454,17 @@ const translations = {
   },
 };
 
-function App() {
+function App({ path = '/' }: { path?: string }) {
+  const { lang: language, view: viewMode } = parsePath(path);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-  const [language, setLanguage] = useState<'pt' | 'en'>('pt');
   const [isHeroExpanded, setIsHeroExpanded] = useState(false);
-  const [isAndroidDevice] = useState(() =>
-    typeof navigator !== "undefined" && /android/i.test(navigator.userAgent)
-  );
+  // Começa como false para o primeiro render ser igual ao HTML pré-gerado.
+  const [isAndroidDevice, setIsAndroidDevice] = useState(false);
+
+  useEffect(() => {
+    setIsAndroidDevice(/android/i.test(navigator.userAgent));
+  }, []);
 
   const t = translations[language];
 
@@ -517,10 +520,6 @@ function App() {
     setIsMenuOpen(false);
   };
 
-  const toggleLanguage = () => {
-    setLanguage(language === 'pt' ? 'en' : 'pt');
-  };
-
   const renderProductIcon = (iconType: string) => {
     switch(iconType) {
       case 'app':
@@ -535,57 +534,28 @@ function App() {
   };
 
 
-  const handleProductClick = (action: string) => {
-  if (!action) return;
+  const actionViews: Record<string, View> = {
+    'scroll:app-page': 'app',
+    'scroll:ebook-page': 'ebook',
+    'scroll:audiobook-page': 'audiobook',
+  };
 
-  if (action === "scroll:app-page") {
-    setViewMode("app");
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    return;    
-  }
-
-  if (action === "scroll:ebook-page") {
-    setViewMode("ebook");
-    setTimeout(() => scrollToSection("ebook-page"), 50);
-    return;
-  }
-
-  if (action === "scroll:audiobook-page") {
-    setViewMode("audiobook");
-    setTimeout(() => scrollToSection("audiobook-page"), 50);
-    return;
-  }
-
- };
-
-  const [viewMode, setViewMode] = useState<
-  "home" | "app" | "motor" | "classics" | "finder" | "ebook" | "audiobook"
-  >("home");
-
-
-  // Permite abrir diretamente a seção AleMarco Motor ou AleMarco Classics por URL compartilhável.
+  // Mantém funcionando os links antigos com # (ex.: /#motor-page).
   useEffect(() => {
-    const handleHash = () => {
-      const hash = window.location.hash;
-      if (hash === "#motor-page") {
-        setViewMode("motor");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (hash === "#classics-page") {
-        setViewMode("classics");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-      else if (hash === "#finder-page") {
-        setViewMode("finder");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+    const redirectOldHash = () => {
+      const old: Record<string, View> = {
+        '#motor-page': 'motor',
+        '#classics-page': 'classics',
+        '#finder-page': 'finder',
+      };
+      const target = old[window.location.hash];
+      if (viewMode === 'home' && target) window.location.replace(pageUrl(language, target));
     };
 
-    handleHash();
-
-    window.addEventListener("hashchange", handleHash);
-    return () => window.removeEventListener("hashchange", handleHash);
-  }, []);
+    redirectOldHash();
+    window.addEventListener('hashchange', redirectOldHash);
+    return () => window.removeEventListener('hashchange', redirectOldHash);
+  }, [language, viewMode]);
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#0F1419', fontFamily: 'Rajdhani, sans-serif'}}>
@@ -635,8 +605,8 @@ function App() {
 
             {/* Language Toggle & Mobile Menu */}
             <div className="flex items-center space-x-4">
-              <button
-                onClick={toggleLanguage}
+              <a
+                href={pageUrl(language === 'pt' ? 'en' : 'pt', viewMode)}
                 className="p-2 rounded-lg transition-all duration-300 flex items-center space-x-1 hover:opacity-80"
                 style={{ 
                   color: themeColors.secondary,
@@ -644,7 +614,7 @@ function App() {
               >
                 <Globe className="h-4 w-4" />
                 <span className="text-sm font-medium">{language.toUpperCase()}</span>
-              </button>
+              </a>
 
               {/* Mobile Menu Button */}
               <button
@@ -713,12 +683,14 @@ function App() {
         style={{ height: 40 }}
       />
 
+      <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+      <a href={pageUrl(language === 'pt' ? 'en' : 'pt', viewMode)} style={{ color: "#F7A600" }}>
+        {language === 'pt' ? 'EN' : 'PT'}
+      </a>
+
       {/* BOTÃO VOLTAR */}
-      <button
-        onClick={() => {
-          setViewMode("home");
-          setTimeout(() => scrollToSection("products"), 50);
-        }}
+      <a
+        href={`${pageUrl(language, 'home')}#products`}
         style={{
           border: "1px solid rgba(247, 166, 0, 0.5)",
           borderRadius: 8,
@@ -727,11 +699,13 @@ function App() {
           color: "#F7A600",
           cursor: "pointer",
           fontFamily: "Lato",
-          fontSize: 16
+          fontSize: 16,
+          textDecoration: "none"
         }}
       >
         {language === 'pt' ? 'Voltar' : 'Back'}
-      </button>
+      </a>
+      </div>
     </div>
   </nav>
   </>
@@ -782,14 +756,14 @@ function App() {
             {t.hero.subtitle}
           </p>
           <p 
-            className="text-lg mb-6 max-w-2xl mx-auto whitespace-pre-line"
+            className={`text-lg mb-6 max-w-2xl mx-auto whitespace-pre-line ${isHeroExpanded ? '' : 'line-clamp-2'}`}
             style={{ 
               color: '#AAAAAA',
               fontFamily: 'Lato, Arial, sans-serif',
               lineHeight: '1.8'
             }}
           >
-            {isHeroExpanded ? t.hero.fullDescription : t.hero.description}
+            {t.hero.fullDescription}
           </p>
           <button
             onClick={() => setIsHeroExpanded(!isHeroExpanded)}
@@ -863,7 +837,7 @@ function App() {
                 {t.journey.steps.find}
               </p>
               <div className="mb-3 relative z-10">
-                <h3 className="text-2xl font-bold mb-2" style={{ color: '#FFFFFF', fontFamily: '"DM Serif Display", Georgia, serif' }}>AleMarco Finder</h3>
+                <h3 className="text-2xl font-bold mb-2" style={{ color: '#FFFFFF', fontFamily: '"DM Serif Display", Georgia, serif' }}><a href={pageUrl(language, 'finder')} className="hover:underline">AleMarco Finder</a></h3>
               </div>
               <p className="mb-3 relative z-10 font-semibold" style={{ color: themeColors.secondary, fontFamily: 'Lato, Arial, sans-serif' }}>
                 {t.journey.finder.message}
@@ -906,7 +880,7 @@ function App() {
                 {t.journey.steps.evaluate}
               </p>
               <div className="mb-3 relative z-10">
-                <h3 className="text-2xl font-bold mb-2" style={{ color: '#FFFFFF', fontFamily: '"DM Serif Display", Georgia, serif' }}>AleMarco Classics</h3>
+                <h3 className="text-2xl font-bold mb-2" style={{ color: '#FFFFFF', fontFamily: '"DM Serif Display", Georgia, serif' }}><a href={pageUrl(language, 'classics')} className="hover:underline">AleMarco Classics</a></h3>
               </div>
               <p className="mb-3 relative z-10 font-semibold" style={{ color: themeColors.secondary, fontFamily: 'Lato, Arial, sans-serif' }}>
                 {t.journey.classics.message}
@@ -949,7 +923,7 @@ function App() {
                 {t.journey.steps.care}
               </p>
               <div className="mb-3 relative z-10">
-                <h3 className="text-2xl font-bold mb-2" style={{ color: '#FFFFFF', fontFamily: '"DM Serif Display", Georgia, serif' }}>AleMarco Motor</h3>
+                <h3 className="text-2xl font-bold mb-2" style={{ color: '#FFFFFF', fontFamily: '"DM Serif Display", Georgia, serif' }}><a href={pageUrl(language, 'motor')} className="hover:underline">AleMarco Motor</a></h3>
               </div>
               <p className="mb-3 relative z-10 font-semibold" style={{ color: themeColors.secondary, fontFamily: 'Lato, Arial, sans-serif' }}>
                 {t.journey.motor.message}
@@ -974,14 +948,14 @@ function App() {
           </div>
 
           <div className="text-center mt-8">
-            <button
-              onClick={() => handleProductClick('scroll:app-page')}
+            <a
+              href={pageUrl(language, 'app')}
               className="inline-flex items-center space-x-2 px-6 py-3 rounded-lg text-white font-medium border transition-all duration-300 hover:shadow-lg"
               style={{ backgroundColor: 'transparent', borderColor: themeColors.secondary + '66', color: themeColors.secondary, fontFamily: 'Lato, Arial, sans-serif' }}
             >
               <span>{t.journey.allApps}</span>
               <ArrowRight className="h-4 w-4" />
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -1076,9 +1050,9 @@ function App() {
                     </li>
                   ))}
                 </ul>
-                <button
-                  onClick={() => handleProductClick(product.action)}
-                  className="w-full px-6 py-3 rounded-lg text-white font-medium transition-all duration-300 hover:shadow-lg relative z-10 group/btn overflow-hidden border"
+                <a
+                  href={pageUrl(language, actionViews[product.action])}
+                  className="block text-center w-full px-6 py-3 rounded-lg text-white font-medium transition-all duration-300 hover:shadow-lg relative z-10 group/btn overflow-hidden border"
                   style={{ 
                     backgroundColor: themeColors.secondary,
                     borderColor: themeColors.secondary,
@@ -1092,7 +1066,7 @@ function App() {
                   }} 
                 />
                   <span className="relative z-10">{product.cta}</span>
-                </button>
+                </a>
               </div>
             ))}
           </div>
@@ -1113,7 +1087,7 @@ function App() {
  {/* Card do Alemarco Finder */}
 
   <div id="finder-page" style={{ marginTop: "80px" }}>
-    <h2
+    <h1
       className="text-4xl md:text-5xl font-bold mb-4"
       style={{
         color: "#FFFFFF",
@@ -1121,7 +1095,7 @@ function App() {
       }}
     >
        {t.finderApps.title}
-    </h2>
+    </h1>
 
     <div
       className="w-16 h-1 mx-auto mb-6"
@@ -1206,16 +1180,10 @@ function App() {
       </div>
       </div>
 
-      <button
-        onClick={() => {
-          const userAgent = navigator.userAgent || navigator.vendor || (window as any).opera;
-          let url = "https://apps.apple.com/br/app/alemarco-finder/id6795579241"; 
-          
-          if (/android/i.test(userAgent)) {
-            url = "https://play.google.com/store/apps/details?id=com.alemarco.finder";
-          }
-          window.open(url, "_blank");
-        }}
+      <a
+        href={isAndroidDevice ? "https://play.google.com/store/apps/details?id=com.alemarco.finder" : "https://apps.apple.com/br/app/alemarco-finder/id6795579241"}
+        target="_blank"
+        rel="noopener noreferrer"
         className="mt-10 inline-flex items-center justify-center rounded-xl bg-transparent p-0"
       >
          <img
@@ -1223,7 +1191,7 @@ function App() {
           alt={storeBadge.alt}
           className="h-12 w-auto max-w-full object-contain"
          />
-      </button>
+      </a>
     </div>
 
 {/* Seção do AleMarco Motor */}
@@ -1317,17 +1285,10 @@ function App() {
       </div>
 
 
-      <button
-        onClick={() => {
-          const userAgent = navigator.userAgent || navigator.vendor || (window as any).opera;
-          let url = "https://apps.apple.com/br/app/alemarco-motor/id6762020003";
-
-          if (/android/i.test(userAgent)) {
-            url = "https://play.google.com/store/apps/details?id=com.alemarco.motor";
-          }
-
-          window.open(url, "_blank");
-        }}
+      <a
+        href={isAndroidDevice ? "https://play.google.com/store/apps/details?id=com.alemarco.motor" : "https://apps.apple.com/br/app/alemarco-motor/id6762020003"}
+        target="_blank"
+        rel="noopener noreferrer"
         className="mt-10 inline-flex items-center justify-center rounded-xl bg-transparent p-0"
       >
         <img
@@ -1335,7 +1296,7 @@ function App() {
           alt={storeBadge.alt}
           className="h-12 w-auto max-w-full object-contain"
         />
-      </button>
+      </a>
     </div>
 
     {/* Card do Alemarco Classics */}
@@ -1434,16 +1395,10 @@ function App() {
       </div>
       </div>
 
-      <button
-        onClick={() => {
-          const userAgent = navigator.userAgent || navigator.vendor || (window as any).opera;
-          let url = "https://apps.apple.com/us/app/alemarco-classics/id6751519748"; // Default Apple Store
-          
-          if (/android/i.test(userAgent)) {
-            url = "https://play.google.com/store/apps/details?id=com.alemarco.classics";
-          }
-          window.open(url, "_blank");
-        }}
+      <a
+        href={isAndroidDevice ? "https://play.google.com/store/apps/details?id=com.alemarco.classics" : "https://apps.apple.com/us/app/alemarco-classics/id6751519748"}
+        target="_blank"
+        rel="noopener noreferrer"
         className="mt-10 inline-flex items-center justify-center rounded-xl bg-transparent p-0"
       >
          <img
@@ -1451,7 +1406,7 @@ function App() {
           alt={storeBadge.alt}
           className="h-12 w-auto max-w-full object-contain"
          />
-      </button>
+      </a>
     </div>
   </div>
 </section>
@@ -1468,7 +1423,7 @@ function App() {
 >
   <div className="max-w-5xl mx-auto text-center">
   <div style={{ marginTop: "60px" }}>
-    <h2
+    <h1
       className="text-4xl md:text-5xl font-bold mb-4"
       style={{
         color: "#FFFFFF",
@@ -1476,7 +1431,7 @@ function App() {
       }}
     >
        {t.finderApps.title}
-    </h2>
+    </h1>
 
     <div
       className="w-16 h-1 mx-auto mb-6"
@@ -1558,22 +1513,18 @@ function App() {
       </div>
       </div>
 
-      <button
-        onClick={() => {
-          const userAgent = navigator.userAgent || navigator.vendor || (window as any).opera;
-          let url = "https://apps.apple.com/br/app/alemarco-finder/id6795579241";
-          if (/android/i.test(userAgent)) {
-            url = "https://play.google.com/store/apps/details?id=com.alemarco.finder";
-          }
-          window.open(url, "_blank");
-        }}
+      <a
+        href={isAndroidDevice ? "https://play.google.com/store/apps/details?id=com.alemarco.finder" : "https://apps.apple.com/br/app/alemarco-finder/id6795579241"}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-block"
       >
        <img
           src={storeBadge.src}
           alt={storeBadge.alt}
           className="h-12 w-auto max-w-full object-contain"
          />
-      </button>
+      </a>
     </div>
   </div>
 </section>
@@ -1596,7 +1547,7 @@ function App() {
 
 {/* Seção do AleMarco Motor */}
   <div style={{ marginTop: "60px" }}>
-    <h2
+    <h1
       className="text-4xl md:text-5xl font-bold mb-4"
       style={{
         color: "#FFFFFF",
@@ -1604,7 +1555,7 @@ function App() {
       }}
     >
        {t.motorApps.title}
-    </h2>
+    </h1>
 
     <div
       className="w-16 h-1 mx-auto mb-6"
@@ -1685,24 +1636,18 @@ function App() {
       </div>
 
 
-      <button
-        onClick={() => {
-          const userAgent = navigator.userAgent || navigator.vendor || (window as any).opera;
-          let url = "https://apps.apple.com/br/app/alemarco-motor/id6762020003";
-
-          if (/android/i.test(userAgent)) {
-            url = "https://play.google.com/store/apps/details?id=com.alemarco.motor";
-          }
-
-          window.open(url, "_blank");
-        }}
+      <a
+        href={isAndroidDevice ? "https://play.google.com/store/apps/details?id=com.alemarco.motor" : "https://apps.apple.com/br/app/alemarco-motor/id6762020003"}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-block"
       >
         <img
           src={storeBadge.src}
           alt={storeBadge.alt}
           className="h-12 w-auto max-w-full object-contain"
         />
-      </button>
+      </a>
     </div>
  </div>
 </section>
@@ -1718,7 +1663,7 @@ function App() {
 >
   <div className="max-w-5xl mx-auto text-center">
   <div style={{ marginTop: "60px" }}>
-    <h2
+    <h1
       className="text-4xl md:text-5xl font-bold mb-4"
       style={{
         color: "#FFFFFF",
@@ -1726,7 +1671,7 @@ function App() {
       }}
     >
        {t.apps.title}
-    </h2>
+    </h1>
 
     <div
       className="w-16 h-1 mx-auto mb-6"
@@ -1808,23 +1753,18 @@ function App() {
       </div>
       </div>
 
-      <button
-        onClick={() => {
-          const userAgent = navigator.userAgent || navigator.vendor || (window as any).opera;
-          let url = "https://apps.apple.com/us/app/alemarco-classics/id6751519748"; // Default Apple Store
-          
-          if (/android/i.test(userAgent)) {
-            url = "https://play.google.com/store/apps/details?id=com.alemarco.classics";
-          }
-          window.open(url, "_blank");
-        }}
+      <a
+        href={isAndroidDevice ? "https://play.google.com/store/apps/details?id=com.alemarco.classics" : "https://apps.apple.com/us/app/alemarco-classics/id6751519748"}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-block"
       >
        <img
           src={storeBadge.src}
           alt={storeBadge.alt}
           className="h-12 w-auto max-w-full object-contain"
          />
-      </button>
+      </a>
     </div>
   </div>
 </section>
@@ -1841,7 +1781,7 @@ function App() {
     <div className="max-w-6xl mx-auto px-4">
 
       {/* Título geral da seção */}
-      <h2
+      <h1
         className="text-4xl md:text-5xl font-bold text-center mb-12"
         style={{ fontFamily: '"DM Serif Display"', color: "#fff" }}
       >
@@ -1850,7 +1790,7 @@ function App() {
             {line.trim()}
           </span>
         ))}
-      </h2>
+      </h1>
 
       {/* GRID dos 2 eBooks */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
@@ -1873,13 +1813,15 @@ function App() {
             {t.ebooks.message_avaliacao}
           </p>
 
-          <button
-            onClick={() => window.open("https://sonhocarroantigo.com.br/carroantigo", "_blank")}
-            className="px-8 py-4 rounded-xl mt-6"
+          <a
+            href="https://sonhocarroantigo.com.br/carroantigo"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block px-8 py-4 rounded-xl mt-6"
             style={{ background: "#295C7A", color: "white" }}
           >
             {t.ebooks.button_avaliacao}
-          </button>
+          </a>
         </div>
 
         {/* --- Ebook 2 --- */}
@@ -1900,13 +1842,15 @@ function App() {
             {t.ebooks.message_manutencao}
           </p>
 
-          <button
-            onClick={() => window.open("https://sonhocarroantigo.com.br/motorap", "_blank")}
-            className="px-8 py-4 rounded-xl mt-6"
+          <a
+            href="https://sonhocarroantigo.com.br/motorap"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block px-8 py-4 rounded-xl mt-6"
             style={{ background: "#295C7A", color: "white" }}
           >
             {t.ebooks.button_manutencao}
-          </button>
+          </a>
         </div>
 
       </div>
@@ -1921,7 +1865,7 @@ function App() {
   <>
   <section id="audiobook-page" style={{ paddingTop: 100 }}>
     <div className="max-w-5xl mx-auto text-center px-4">
-      <h2
+      <h1
         className="text-4xl md:text-5xl font-bold mb-4"
         style={{ fontFamily: '"DM Serif Display"', color: "#fff" }}
       >
@@ -1932,7 +1876,7 @@ function App() {
         ))}
 
 
-      </h2>
+      </h1>
 
        <div className="flex justify-center mb-8">
         <img
@@ -1958,13 +1902,15 @@ function App() {
         {t.audiobook.message}
       </p>
 
-      <button
-        onClick={() => window.open("https://pay.kiwify.com.br/klzhB5N", "_blank")}
-        className="px-8 py-4 rounded-xl"
+      <a
+            href="https://pay.kiwify.com.br/klzhB5N"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block px-8 py-4 rounded-xl"
         style={{ background: "#295C7A", color: "white", marginTop: 30 }}
       >
         {t.audiobook.button}
-      </button>
+      </a>
     </div>
   </section>
   </>

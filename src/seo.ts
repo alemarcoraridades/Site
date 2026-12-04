@@ -1,0 +1,67 @@
+export type Lang = 'pt' | 'en'
+export type View = 'home' | 'app' | 'finder' | 'motor' | 'classics' | 'ebook' | 'audiobook'
+
+const slugs: Record<View, string> = {
+  home: '',
+  app: 'apps',
+  finder: 'finder',
+  motor: 'motor',
+  classics: 'classics',
+  ebook: 'ebooks',
+  audiobook: 'audiobook',
+}
+
+// Título e descrição de cada página, em português e inglês.
+const meta: Record<View, Record<Lang, [string, string]>> = {
+  home: {
+    pt: ['AleMarco Raridades | Apps e Guias para Carros Clássicos', 'Encontre, avalie e cuide de carros clássicos com os apps, guias digitais e conteúdos da AleMarco Raridades.'],
+    en: ['AleMarco Raridades | Apps and Guides for Classic Cars', 'Find, evaluate and care for classic cars with AleMarco Raridades apps, digital guides and content.'],
+  },
+  app: {
+    pt: ['Apps para Carros Clássicos | AleMarco Raridades', 'Conheça os apps AleMarco Finder, Motor e Classics para encontrar, cuidar e avaliar carros clássicos.'],
+    en: ['Classic Car Apps | AleMarco Raridades', 'Meet AleMarco Finder, Motor and Classics: apps to find, care for and evaluate classic cars.'],
+  },
+  finder: {
+    pt: ['AleMarco Finder: busca de anúncios de carros clássicos', 'Defina seus critérios e encontre anúncios de carros clássicos de diferentes plataformas em um só lugar.'],
+    en: ['AleMarco Finder: classic car listing search', 'Set your criteria and find classic car ads from different platforms in one place.'],
+  },
+  motor: {
+    pt: ['AleMarco Motor: manutenção de carros clássicos', 'Painel para controlar manutenções, diagnosticar por sintomas e acompanhar o histórico do seu carro clássico.'],
+    en: ['AleMarco Motor: classic car maintenance', 'Dashboard to manage maintenance, diagnose by symptoms and track your classic car history.'],
+  },
+  classics: {
+    pt: ['AleMarco Classics: avaliação de carros antigos', 'Avalie antes de comprar: fluxo guiado, score automático, relatório em PDF e funcionamento offline.'],
+    en: ['AleMarco Classics: classic car evaluation', 'Evaluate before you buy: guided flow, automatic score, PDF report and offline use.'],
+  },
+  ebook: {
+    pt: ['E-books de Carros Antigos e Motor AP | AleMarco Raridades', 'Guias para avaliar carros antigos com segurança e fazer a manutenção do motor AP de forma descomplicada.'],
+    en: ['Classic Car and AP Engine E-books | AleMarco Raridades', 'Guides to evaluate classic cars with confidence and maintain your AP engine the simple way.'],
+  },
+  audiobook: {
+    pt: ['Audiobook Carro Antigo: Realize seu Sonho | AleMarco', 'Escute em formato narrado todo o conteúdo do e-book Carro Antigo: Realize seu Sonho Agora.'],
+    en: ['Classic Car Audiobook | AleMarco Raridades', 'Listen to the full content of the classic car e-book in narrated format.'],
+  },
+}
+
+export const pageUrl = (lang: Lang, view: View) => {
+  const parts = [lang === 'en' ? 'en' : '', slugs[view]].filter(Boolean)
+  return parts.length ? `/${parts.join('/')}/` : '/'
+}
+
+export const parsePath = (path: string): { lang: Lang; view: View } => {
+  const parts = path.split('/').filter((p) => p && p !== 'index.html')
+  const lang: Lang = parts[0] === 'en' ? 'en' : 'pt'
+  const slug = (lang === 'en' ? parts[1] : parts[0]) ?? ''
+  const view = (Object.keys(slugs) as View[]).find((v) => slugs[v] === slug) ?? 'home'
+  return { lang, view }
+}
+
+export const pages = (['pt', 'en'] as Lang[]).flatMap((lang) =>
+  (Object.keys(slugs) as View[]).map((view) => ({
+    lang,
+    view,
+    path: pageUrl(lang, view),
+    title: meta[view][lang][0],
+    description: meta[view][lang][1],
+  })),
+)
