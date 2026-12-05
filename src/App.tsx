@@ -79,9 +79,9 @@ const translations = {
       title: "Da busca ao cuidado do seu clássico",
       subtitle: "Encontre, avalie e cuide do seu clássico com as ferramentas AleMarco Raridades.",
       steps: { find: "ENCONTRE", evaluate: "AVALIE", care: "CUIDE" },
-      finder: { message: "Pare de procurar e comece a encontrar.", description: "Encontre anúncios de carros clássicos em um só lugar.", cta: "Baixar o Finder" },
-      classics: { message: "Avalie antes de comprar.", description: "Conheça melhor o veículo antes de tomar sua decisão.", cta: "Conhecer o Classics" },
-      motor: { message: "Ative o painel inteligente para o seu clássico.", description: "Acompanhe manutenções e o histórico do veículo.", cta: "Conhecer o Motor" },
+      finder: { message: "Pare de procurar e comece a encontrar.", description: "Encontre anúncios de carros clássicos em um só lugar.", cta: "Baixar o Finder", downloads: "80 downloads em 2 semanas" },
+      classics: { message: "Avalie antes de comprar.", description: "Conheça melhor o veículo antes de tomar sua decisão.", cta: "Conhecer o Classics", downloads: "1 mil+ downloads nas lojas" },
+      motor: { message: "Ative o painel inteligente para o seu clássico.", description: "Acompanhe manutenções e o histórico do veículo.", cta: "Conhecer o Motor", downloads: "1,8 mil+ downloads nas lojas" },
       allApps: "Conheça todos os apps"
     },
 
@@ -248,9 +248,9 @@ const translations = {
     },
     hero: {
       title: "AleMarco Raridades",
-      subtitle: ".. If reason moves us, there would be no reason for us to be here",
-      description: "When we think of something nostalgic, the first thing that comes to mind are childhood memories.",
-      fullDescription: "When we think of something nostalgic, the first thing that comes to mind are childhood memories.\nSometimes, involuntarily, I stopped to think how such a short phase of life could bring so many feelings and meanings.\nPerhaps, it is because of the purity that childhood brings us as our first experience of the world. In this phase, we are a blank page, eager to write a beautiful story.\nPerhaps, because of the Creator's purpose in sending us as close as possible to divinity, even knowing that later, the world will try to transform us into what is not Divine.\nOne way or another, when we bring a taste or desire from this phase, all things make more sense, even if not rational in the eyes of the world.\nThe passion for cars is the fruit of this spring of childhood, genuine, crystalline and without worries about the noise of the world.\nWhoever has the privilege of this sensation, does not need to look for reasons to explain or understand. Simply Live!\nThe stories may even be similar but, for each one, it has its own meaning.\nCars are not just machines created by modern engineering. They are true time capsules that allow you to travel in our thoughts to that era.\nThey are the keys to access the thoughts and emotions that are hidden in us.\nAnd in this duality between the past and the future, it makes us relive in the present what is most special in us, Enthusiasts of Classic Cars",
+      subtitle: ".. If reason moved us, there would be no reason for us to be here",
+      description: "When we think of something nostalgic, the first thing that comes to mind is childhood memories.",
+      fullDescription: "When we think of something nostalgic, the first thing that comes to mind is childhood memories.\nSometimes, involuntarily, I stopped to think about how such a short phase of life could bring so many feelings and meanings.\nPerhaps, it is because of the purity that childhood brings us as our first experience of the world. In this phase, we are a blank page, eager to write a beautiful story.\nPerhaps, because of the Creator's purpose in sending us as close as possible to divinity, even knowing that later, the world will try to transform us into what is not Divine.\nOne way or another, when we bring a taste or desire from this phase, all things make more sense, even if not rational in the eyes of the world.\nThe passion for cars is the fruit of this spring of childhood, genuine, crystalline and without worries about the noise of the world.\nWhoever has the privilege of this sensation, does not need to look for reasons to explain or understand. Simply Live!\nThe stories may even be similar but, for each one, it has its own meaning.\nCars are not just machines created by modern engineering. They are true time capsules that allow us to travel in our thoughts to that era.\nThey are the keys to access the thoughts and emotions that are hidden in us.\nAnd in this duality between the past and the future, it makes us relive in the present what is most special in us, Enthusiasts of Classic Cars",
       cta: "Explore Products",
       readMore: "Read More",
       readLess: "Read Less",
@@ -262,7 +262,7 @@ const translations = {
         {
           icon: "app",
           title: "Apps",
-          description: "Smart tools for evaluating and management your classic car.",
+          description: "Smart tools for evaluating and managing your classic car.",
           features: ["Classic cars radar", "Real-time appraisal", "Detailed reports", "Smart dashboards"],
           cta: "Discover Apps",
           action: "scroll:app-page"
@@ -270,7 +270,7 @@ const translations = {
         {
           icon: "book",
           title: "E-books",
-          description: "Comprehensive guides on evaluating and maintenance of classic cars.",
+          description: "Comprehensive guides on evaluating and maintaining classic cars.",
           features: ["Exclusive content", "Detailed illustrations", "Permanent access"],
           cta: "View E-books",
           action: "scroll:ebook-page"
@@ -278,7 +278,7 @@ const translations = {
         {
           icon: "audio",
           title: "Audiobooks",
-          description: "Practical knowledge narrated by classic car experts.",
+          description: "Practical knowledge narrated by classic car experts. In Portuguese only.",
           features: ["Professional narration", "Listen anywhere", "Original content"],
           cta: "Listen to Audiobooks",
           action: "scroll:audiobook-page"
@@ -290,24 +290,24 @@ const translations = {
       title: "From finding to caring for your classic",
       subtitle: "Find, evaluate, and care for your classic with AleMarco Raridades tools.",
       steps: { find: "FIND", evaluate: "EVALUATE", care: "CARE" },
-      finder: { message: "Stop searching. Start finding.", description: "Find classic-car listings in one place.", cta: "Get Finder" },
-      classics: { message: "Evaluate before you buy.", description: "Learn more about the vehicle before making your decision.", cta: "Discover Classics" },
-      motor: { message: "Activate the smart dashboard for your classic.", description: "Track maintenance and your vehicle history.", cta: "Discover Motor" },
+      finder: { message: "Stop searching. Start finding.", description: "Find classic-car listings in one place.", cta: "Get Finder", downloads: "80 downloads in 2 weeks" },
+      classics: { message: "Evaluate before you buy.", description: "Learn more about the vehicle before making your decision.", cta: "Discover Classics", downloads: "1K+ store downloads" },
+      motor: { message: "Activate the smart dashboard for your classic.", description: "Track maintenance and your vehicle history.", cta: "Discover Motor", downloads: "1.8K+ store downloads" },
       allApps: "Explore all apps"
     },
 
     apps: { 
       title:"AleMarco Classics",
-      subtitle: "Your future classic under expert evaluation – fast, easy, and completely offline!!",
+      subtitle: "Your future classic under expert evaluation – fast, easy, and completely offline!",
       message: "Evaluate Before You Buy !",
       bullets: 
         {     
-          primeiro:"✔ Guide Flow step by step",
+          primeiro:"✔ Step-by-step guided flow",
           segundo:"✔ Smart Automatic Score",
-          terceiro:"✔ Offline working",
-          quarto:"✔ Two modes: enthusiasts and collectors",
-          quinto:"✔ Full Reporting in PDF",
-          sexto:"✔ In app Credits purchase"
+          terceiro:"✔ Works offline",
+          quarto:"✔ Two modes: enthusiast and collector",
+          quinto:"✔ Full PDF report",
+          sexto:"✔ Your first evaluation is free"
         },
       button: "Go to the Store"
     },
@@ -318,7 +318,7 @@ const translations = {
       message: "Total control | in the palm of your hand",
       bullets: {
         primeiro: "✔ Critical and non-critical maintenance management",
-        segundo: "✔ Classics engines maintenance catalog",
+        segundo: "✔ Maintenance catalog for classic engines",
         terceiro: "✔ Symptom-based diagnostic tool",
         quarto: "✔ Detailed maintenance history",
         quinto: "✔ Manage your entire garage from a single dashboard",        
@@ -347,17 +347,17 @@ const translations = {
 
     ebooks: {
       title:"Our ebooks bring together years of knowledge and practical experience",
-      message_avaliacao:"The full guide to beginners to evaluating classic cars with reliability",
-      button_avaliacao :"I want to evaluate my new Classic Car",
+      message_avaliacao:"The complete guide for beginners to evaluate classic cars with confidence",
+      button_avaliacao :"I want to evaluate my next classic car",
 
-      message_manutencao:"Make simple and uncomplicated maintenance on your AP engine",
+      message_manutencao:"Maintain your AP engine the simple way",
       button_manutencao: "I want my eBook now"
 
     },
 
     audiobook: {
       title:"Audiobook - Carro Antigo | Realize seu Sonho Agora",
-      message:"Listen full ebook content in narrated format.",
+      message:"Listen to the full e-book content in narrated format. Audio available in Portuguese only.",
       button:"Buy Audiobook"
     },
   
@@ -387,7 +387,7 @@ const translations = {
         {
           title: "VW Voyage GL",
           year: "1988",
-          description: "Completely restored to a high standard of finish. Was born a old School project",
+          description: "Completely restored to a high standard of finish. An old school project was born here",
           image: "/raridades/voyage_gl.jpg"
         }
       ]
@@ -416,21 +416,20 @@ const translations = {
     testimonials: {
       title: "What our users say",
       items: [
-
         {
-          name: "João R.",
+          name: "Flávio T.",
           role: "Collector",
-          text: "The App AleMarco Classics has transformed the way i evaluate and decide on my new purchases. Simply indispensable!"
+          text: "The AleMarco Classics app transformed the way I evaluate and decide on my new purchases. Simply indispensable!"
         },
         {
-          name: "Renato M.",
-          role: "Entusiasta",
-          text: "The Classic Car Appraisal e-book is spectacular! I learned more in one week than I did in months researching on my own."
+          name: "João V.",
+          role: "Enthusiast",
+          text: "I activated the smart dashboard for my 1.8 AP square-body Gol. The way it handles maintenance tracking and alerts is simply spectacular. The quick diagnosis has already saved me two trips to the mechanic. Sensational!"
         },
         {
-          name: "Sergio M.",
-          role: "Entusiasta",
-          text: "The audiobook on Classic Car Appraisal accompanies me on my way to work. Practical and effective knowledge. Perfect!"
+          name: "Felipe F.",
+          role: "Enthusiast",
+          text: "I have a Gol CL 1.6 CHT. I always wanted to fit the Gol GTI instrument panel. Now that I've installed AleMarco Motor, it has a replica of that gauge, reading up to 240 km/h by GPS. Very cool!"
         }
       ]
     },
@@ -846,7 +845,7 @@ function App({ path = '/' }: { path?: string }) {
                 {t.journey.finder.description}
               </p>
               <div className="mb-4 inline-flex self-start items-center gap-2 rounded-full px-4 py-2 text-sm font-bold relative z-10" style={{ color: themeColors.secondary, backgroundColor: themeColors.secondary + '18', fontFamily: 'Lato, Arial, sans-serif' }}>
-                <Download className="h-4 w-4" /> 80 downloads em 2 semanas
+                <Download className="h-4 w-4" /> {t.journey.finder.downloads}
               </div>
               <a
                 href={isAndroidDevice ? 'https://play.google.com/store/apps/details?id=com.alemarco.finder' : 'https://apps.apple.com/br/app/alemarco-finder/id6795579241'}
@@ -889,7 +888,7 @@ function App({ path = '/' }: { path?: string }) {
                 {t.journey.classics.description}
               </p>
               <div className="mb-4 inline-flex self-start items-center gap-2 rounded-full px-4 py-2 text-sm font-bold relative z-10" style={{ color: themeColors.secondary, backgroundColor: themeColors.secondary + '18', fontFamily: 'Lato, Arial, sans-serif' }}>
-                <Download className="h-4 w-4" /> 1 mil+ downloads nas lojas
+                <Download className="h-4 w-4" /> {t.journey.classics.downloads}
               </div>
               <a
                 href="https://sonhocarroantigo.com.br/alemarco-classics"
@@ -932,7 +931,7 @@ function App({ path = '/' }: { path?: string }) {
                 {t.journey.motor.description}
               </p>
               <div className="mb-4 inline-flex self-start items-center gap-2 rounded-full px-4 py-2 text-sm font-bold relative z-10" style={{ color: themeColors.secondary, backgroundColor: themeColors.secondary + '18', fontFamily: 'Lato, Arial, sans-serif' }}>
-                <Download className="h-4 w-4" /> 1,8 mil+ downloads nas lojas
+                <Download className="h-4 w-4" /> {t.journey.motor.downloads}
               </div>
               <a
                 href="https://sonhocarroantigo.com.br/alemarco-motor"

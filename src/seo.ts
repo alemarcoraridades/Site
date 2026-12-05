@@ -39,7 +39,7 @@ const meta: Record<View, Record<Lang, [string, string]>> = {
   },
   audiobook: {
     pt: ['Audiobook Carro Antigo: Realize seu Sonho | AleMarco', 'Escute em formato narrado todo o conteúdo do e-book Carro Antigo: Realize seu Sonho Agora.'],
-    en: ['Classic Car Audiobook | AleMarco Raridades', 'Listen to the full content of the classic car e-book in narrated format.'],
+    en: ['Classic Car Audiobook in Portuguese | AleMarco', 'The full classic car e-book in narrated format. Audio available in Portuguese only.'],
   },
 }
 
