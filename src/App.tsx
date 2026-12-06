@@ -21,7 +21,7 @@ import {
 import themeColors from './styles/colors';
 import fonts from './styles/fonts'; 
 import './styles/typography.css';
-import { parsePath, pageUrl, type View } from './seo';
+import { parsePath, pageUrl, guideUrl, type View } from './seo';
 
 
 
@@ -2254,6 +2254,14 @@ function App({ path = '/' }: { path?: string }) {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
             <div>
+
+              <a
+                href={guideUrl(language, 'estrutura')}
+                className="block text-sm mb-2"
+                style={{ color: '#CCCCCC', fontFamily: 'Lato, Arial, sans-serif' }}
+              >
+                {language === 'pt' ? 'Guia: como avaliar a estrutura do Gol Quadrado' : 'Guide: how to inspect a Gol Quadrado'}
+              </a>
 
               <a href={language === "en" ? "/privacidade_en.html" : "/privacidade.html"}
               className="text-sm mb-2" target= "_blank" rel="noopener noreferrer"

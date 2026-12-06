@@ -1,12 +1,12 @@
 import React from 'react'
 import { renderToString } from 'react-dom/server'
-import App from './App.tsx'
+import Root from './Root.tsx'
 
-export { pages, pageUrl } from './seo'
+export { pages, pageUrl, guideUrl } from './seo'
 
 export const render = (path: string) =>
   renderToString(
     <React.StrictMode>
-      <App path={path} />
+      <Root path={path} />
     </React.StrictMode>,
   )

@@ -1,13 +1,13 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import App from './App.tsx'
+import Root from './Root.tsx'
 import './index.css'
 import './styles/typography.css'
 
 const root = document.getElementById('root')!
 const app = (
   <React.StrictMode>
-    <App path={window.location.pathname} />
+    <Root path={window.location.pathname} />
   </React.StrictMode>
 )
 

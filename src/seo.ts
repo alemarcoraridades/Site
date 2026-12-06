@@ -1,3 +1,5 @@
+import { guides } from './guides'
+
 export type Lang = 'pt' | 'en'
 export type View = 'home' | 'app' | 'finder' | 'motor' | 'classics' | 'ebook' | 'audiobook'
 
@@ -48,20 +50,43 @@ export const pageUrl = (lang: Lang, view: View) => {
   return parts.length ? `/${parts.join('/')}/` : '/'
 }
 
-export const parsePath = (path: string): { lang: Lang; view: View } => {
+export const guideUrl = (lang: Lang, slug: string) => `/${lang === 'en' ? 'en/' : ''}gol-quadrado/${slug}/`
+
+export const parsePath = (path: string): { lang: Lang; view: View; guide: string | null } => {
   const parts = path.split('/').filter((p) => p && p !== 'index.html')
   const lang: Lang = parts[0] === 'en' ? 'en' : 'pt'
-  const slug = (lang === 'en' ? parts[1] : parts[0]) ?? ''
+  const rest = lang === 'en' ? parts.slice(1) : parts
+  if (rest[0] === 'gol-quadrado' && guides.some((g) => g.slug === rest[1])) {
+    return { lang, view: 'home', guide: rest[1] }
+  }
+  const slug = rest[0] ?? ''
   const view = (Object.keys(slugs) as View[]).find((v) => slugs[v] === slug) ?? 'home'
-  return { lang, view }
+  return { lang, view, guide: null }
 }
 
-export const pages = (['pt', 'en'] as Lang[]).flatMap((lang) =>
-  (Object.keys(slugs) as View[]).map((view) => ({
-    lang,
-    view,
-    path: pageUrl(lang, view),
-    title: meta[view][lang][0],
-    description: meta[view][lang][1],
-  })),
-)
+type Page = { lang: Lang; view: View; guide?: string; path: string; title: string; description: string; headline?: string; datePublished?: string; image?: string }
+
+export const pages: Page[] = [
+  ...(['pt', 'en'] as Lang[]).flatMap((lang) =>
+    (Object.keys(slugs) as View[]).map((view) => ({
+      lang,
+      view,
+      path: pageUrl(lang, view),
+      title: meta[view][lang][0],
+      description: meta[view][lang][1],
+    })),
+  ),
+  ...(['pt', 'en'] as Lang[]).flatMap((lang) =>
+    guides.map((g) => ({
+      lang,
+      view: 'home' as View,
+      guide: g.slug,
+      path: guideUrl(lang, g.slug),
+      title: g[lang].seoTitle,
+      description: g[lang].description,
+      headline: g[lang].title,
+      datePublished: g.datePublished,
+      image: g.image,
+    })),
+  ),
+]

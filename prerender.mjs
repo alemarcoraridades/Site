@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { render, pages, pageUrl } from './dist-ssr/entry-server.js'
+import { render, pages, pageUrl, guideUrl } from './dist-ssr/entry-server.js'
 
 const out = 'docs'
 const site = 'https://alemarcoraridades.com'
@@ -13,6 +13,73 @@ if (!template.includes(marker)) throw new Error(`Não encontrei ${marker} no ind
 const set = (html, regex, value) => {
   if (!regex.test(html)) throw new Error(`Tag não encontrada: ${regex}`)
   return html.replace(regex, (_, before, after) => before + value + after)
+}
+
+// Dados estruturados (schema.org): só informações que também aparecem no site.
+const org = { '@id': `${site}/#org` }
+const app = (name, apple, android) => ({
+  '@type': 'SoftwareApplication',
+  name,
+  operatingSystem: 'iOS, Android',
+  publisher: org,
+  sameAs: [apple, `https://play.google.com/store/apps/details?id=${android}`],
+})
+const apps = {
+  finder: app('AleMarco Finder', 'https://apps.apple.com/br/app/alemarco-finder/id6795579241', 'com.alemarco.finder'),
+  motor: app('AleMarco Motor', 'https://apps.apple.com/br/app/alemarco-motor/id6762020003', 'com.alemarco.motor'),
+  classics: app('AleMarco Classics', 'https://apps.apple.com/us/app/alemarco-classics/id6751519748', 'com.alemarco.classics'),
+}
+const work = (type, name, url) => ({ '@type': type, name, url, inLanguage: 'pt-BR', publisher: org })
+const items = {
+  home: [],
+  app: Object.values(apps),
+  finder: [apps.finder],
+  motor: [apps.motor],
+  classics: [apps.classics],
+  ebook: [
+    work('Book', 'Carro Antigo: Realize seu Sonho Agora', 'https://sonhocarroantigo.com.br/carroantigo'),
+    work('Book', 'E-book Motor AP', 'https://sonhocarroantigo.com.br/motorap'),
+  ],
+  audiobook: [work('Audiobook', 'Carro Antigo: Realize seu Sonho Agora', 'https://pay.kiwify.com.br/klzhB5N')],
+}
+const structuredData = (page) => {
+  const graph = [
+    {
+      '@type': 'Organization',
+      ...org,
+      name: 'AleMarco Raridades',
+      url: `${site}/`,
+      logo: `${site}/logo.jpg`,
+      email: 'alemarco.raridades@gmail.com',
+      sameAs: [
+        'https://www.youtube.com/@alemarco.raridades',
+        'https://www.instagram.com/alemarco.raridades',
+      ],
+    },
+    {
+      '@type': 'WebPage',
+      url: site + page.path,
+      name: page.title,
+      description: page.description,
+      inLanguage: page.lang === 'en' ? 'en' : 'pt-BR',
+      publisher: org,
+    },
+    ...(page.guide
+      ? [{
+          '@type': 'Article',
+          headline: page.headline,
+          description: page.description,
+          datePublished: page.datePublished,
+          image: page.image ? site + page.image : undefined,
+          inLanguage: page.lang === 'en' ? 'en' : 'pt-BR',
+          mainEntityOfPage: site + page.path,
+          author: org,
+          publisher: org,
+        }]
+      : items[page.view]),
+  ]
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
+  return `<script type="application/ld+json">${json}</script>`
 }
 
 for (const page of pages) {
@@ -29,10 +96,16 @@ for (const page of pages) {
   html = set(html, /(<meta property="og:url" content=")[^"]*(")/, url)
   html = set(html, /(<meta name="twitter:url" content=")[^"]*(")/, url)
 
+  if (page.image) {
+    const img = site + page.image
+    html = html.replace(/(<meta property="og:image" content=")[^"]*(")/, (_, a, b) => a + img + b)
+    html = html.replace(/(<meta name="twitter:image" content=")[^"]*(")/, (_, a, b) => a + img + b)
+  }
+
   const alternates = [['pt-BR', 'pt'], ['en', 'en'], ['x-default', 'pt']]
-    .map(([code, lang]) => `<link rel="alternate" hreflang="${code}" href="${site}${pageUrl(lang, page.view)}" />`)
+    .map(([code, lang]) => `<link rel="alternate" hreflang="${code}" href="${site}${page.guide ? guideUrl(lang, page.guide) : pageUrl(lang, page.view)}" />`)
     .join('\n    ')
-  html = html.replace('</head>', () => `  ${alternates}\n  </head>`)
+  html = html.replace('</head>', () => `  ${alternates}\n    ${structuredData(page)}\n  </head>`)
   html = html.replace(marker, () => `<div id="root">${render(page.path)}</div>`)
 
   const dir = path.join(out, page.path)
