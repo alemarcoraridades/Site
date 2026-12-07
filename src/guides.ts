@@ -979,4 +979,528 @@ export const guides: Guide[] = [
       }
     },
   },
+  {
+    slug: 'tampa-traseira-calafetacao-original',
+    dir: 'gol-quadrado',
+    videoId: 'n_iPrwhBZKI',
+    datePublished: '2026-12-07',
+    pt: {
+      "seoTitle": "Calafetação da tampa traseira do Gol quadrado | AleMarco",
+      "title": "Tampa traseira do Gol quadrado: como é a calafetação e a cera originais de fábrica",
+      "description": "Veja o padrão original de calafetação da tampa do porta-malas do Gol quadrado, o desgaste da pintura pelo sol e a cera de fábrica por dentro.",
+      "updated": "Publicado em 7 de dezembro de 2026",
+      "intro": [
+        "Para tirar a dúvida de todo mundo: neste vídeo curto mostro como é o padrão de calafetação da tampa do porta-malas do Gol quadrado, em uma tampa original, com a pintura original.",
+        "É uma referência útil para quem restaura ou avalia um Gol quadrado e quer saber o que é original e o que foi refeito."
+      ],
+      "sections": [
+        {
+          "heading": "O padrão de calafetação original",
+          "paragraphs": [
+            "A tampa do vídeo é original, com a pintura original. Dá para ver o padrão da calafetação feita na fábrica e comparar com o da sua tampa."
+          ]
+        },
+        {
+          "heading": "Pintura original desgastada pelo sol",
+          "paragraphs": [
+            "Nesta tampa a pintura original desgastou tanto por causa do sol que chegou a enferrujar na parte de cima. É um desgaste comum em pintura original com muitos anos de exposição."
+          ],
+          "watch": {
+            "seconds": 6,
+            "label": "Ver a pintura e a calafetação (0:06)"
+          }
+        },
+        {
+          "heading": "Por dentro: cera original de fábrica",
+          "paragraphs": [
+            "Por dentro, a tampa está impecável. O motivo é a cera que a fábrica passava para evitar ferrugem interna. Essa cera é original e ainda está lá.",
+            "Se a sua tampa não tem essa cera por dentro, ou ela tem aspecto diferente, a tampa pode ter passado por reparo ou repintura."
+          ],
+          "watch": {
+            "seconds": 30,
+            "label": "Ver a cera original por dentro (0:30)"
+          }
+        },
+        {
+          "heading": "O que observar na sua tampa",
+          "items": [
+            {
+              "name": "Calafetação",
+              "text": "Compare o padrão com o da tampa original do vídeo."
+            },
+            {
+              "name": "Pintura",
+              "text": "Procure desgaste do sol e pontos de ferrugem na parte de cima."
+            },
+            {
+              "name": "Parte interna",
+              "text": "Veja se há cera original e como está o estado da chapa."
+            }
+          ]
+        },
+        {
+          "heading": "Capítulos do vídeo",
+          "chapters": [
+            {
+              "seconds": 0,
+              "label": "Padrão de calafetação"
+            },
+            {
+              "seconds": 6,
+              "label": "Pintura original e sol"
+            },
+            {
+              "seconds": 23,
+              "label": "Por dentro da tampa"
+            },
+            {
+              "seconds": 30,
+              "label": "Cera original de fábrica"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Como é a calafetação original da tampa do porta-malas do Gol quadrado?",
+          "a": "O vídeo mostra o padrão original de fábrica em uma tampa com pintura original. Compare com a sua para saber se foi refeita."
+        },
+        {
+          "q": "A fábrica passava cera por dentro da tampa?",
+          "a": "Sim. A tampa do vídeo ainda tem a cera original que era aplicada na fábrica para não enferrujar por dentro."
+        },
+        {
+          "q": "Por que a pintura original pode enferrujar em cima?",
+          "a": "Na tampa do vídeo, o sol desgastou a pintura original até a chapa enferrujar na parte de cima."
+        }
+      ],
+      "offers": {
+        "heading": "Vai avaliar um Gol quadrado? Saiba o que é original",
+        "cards": [
+          {
+            "title": "E-book de avaliação",
+            "text": "Aprenda a avaliar um carro antigo antes de comprar.",
+            "button": "Quero meu e-book agora",
+            "url": EBOOK
+          },
+          {
+            "title": "AleMarco Classics",
+            "text": "O app para quem tem e ama carro antigo.",
+            "button": "Conhecer o AleMarco Classics",
+            "url": CLASSICS
+          }
+        ]
+      }
+    },
+    en: {
+      "seoTitle": "Gol quadrado trunk lid sealant pattern | AleMarco",
+      "title": "Gol quadrado trunk lid: the original factory sealant and wax",
+      "description": "See the original sealant pattern on the Gol quadrado trunk lid, sun wear on the paint and the factory wax inside.",
+      "updated": "Published on December 7, 2026",
+      "intro": [
+        "To settle everyone’s doubt: in this short video I show the sealant pattern of the Gol quadrado trunk lid, on an original lid with its original paint.",
+        "It is a useful reference if you restore or inspect a Gol quadrado and want to know what is original and what was redone."
+      ],
+      "sections": [
+        {
+          "heading": "The original sealant pattern",
+          "paragraphs": [
+            "The lid in the video is original, with original paint. You can see the factory sealant pattern and compare it with your own lid."
+          ]
+        },
+        {
+          "heading": "Original paint worn by the sun",
+          "paragraphs": [
+            "On this lid the original paint wore down so much from the sun that it started to rust on top. This is common on original paint after many years of exposure."
+          ],
+          "watch": {
+            "seconds": 6,
+            "label": "Watch the paint and sealant (0:06)"
+          }
+        },
+        {
+          "heading": "Inside: original factory wax",
+          "paragraphs": [
+            "Inside, the lid is spotless. The reason is the wax the factory applied to prevent internal rust. It is original and still there.",
+            "If your lid has no wax inside, or it looks different, the lid may have been repaired or repainted."
+          ],
+          "watch": {
+            "seconds": 30,
+            "label": "Watch the original wax inside (0:30)"
+          }
+        },
+        {
+          "heading": "What to check on your lid",
+          "items": [
+            {
+              "name": "Sealant",
+              "text": "Compare the pattern with the original lid in the video."
+            },
+            {
+              "name": "Paint",
+              "text": "Look for sun wear and rust spots on top."
+            },
+            {
+              "name": "Inside",
+              "text": "Check for original wax and the condition of the metal."
+            }
+          ]
+        },
+        {
+          "heading": "Video chapters",
+          "chapters": [
+            {
+              "seconds": 0,
+              "label": "Sealant pattern"
+            },
+            {
+              "seconds": 6,
+              "label": "Original paint and sun"
+            },
+            {
+              "seconds": 23,
+              "label": "Inside the lid"
+            },
+            {
+              "seconds": 30,
+              "label": "Original factory wax"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What does the original sealant on the Gol quadrado trunk lid look like?",
+          "a": "The video shows the original factory pattern on a lid with original paint. Compare it with yours to see if it was redone."
+        },
+        {
+          "q": "Did the factory apply wax inside the lid?",
+          "a": "Yes. The lid in the video still has the original wax applied at the factory to prevent internal rust."
+        },
+        {
+          "q": "Why can original paint rust on top?",
+          "a": "On the lid in the video, the sun wore the original paint down until the metal rusted on top."
+        }
+      ],
+      "offers": {
+        "heading": "Inspecting a Gol quadrado? Know what is original",
+        "cards": [
+          {
+            "title": "Inspection e-book",
+            "text": "Learn how to inspect a classic car before buying.",
+            "button": "I want my e-book now",
+            "url": EBOOK
+          },
+          {
+            "title": "AleMarco Classics",
+            "text": "The app for people who own and love classic cars.",
+            "button": "Meet AleMarco Classics",
+            "url": CLASSICS
+          }
+        ]
+      }
+    },
+  },
+  {
+    slug: 'motor-pesado-na-partida',
+    dir: 'guias',
+    videoId: 'dvEPy3nGRO8',
+    datePublished: '2026-12-07',
+    pt: {
+      "seoTitle": "Carro pesado na partida ou não liga: diagnóstico | AleMarco",
+      "title": "Carro pesado na partida ou que não liga: como diagnosticar o motor de arranque",
+      "description": "Carro que não vira na partida e parece bateria? Veja a ordem de testes: bateria, conexões e fiação, motor de arranque, automático e parte interna.",
+      "updated": "Publicado em 7 de dezembro de 2026",
+      "intro": [
+        "Seu carro está pesado na partida ou não liga, e parece problema de bateria? Neste vídeo curto mostro como investiguei um Gol que não virava, seguindo uma ordem de testes em vez de chutar a peça.",
+        "Parecia bateria, mas não era. A causa estava dentro do motor de arranque."
+      ],
+      "sections": [
+        {
+          "heading": "O problema: parecia bateria",
+          "paragraphs": [
+            "Esses dias estava com dificuldade para ligar este Gol e tudo indicava bateria. Na dúvida, comecei a investigar e testar, e entrei nos diagnósticos para ver o que poderia ser."
+          ]
+        },
+        {
+          "heading": "Passo 1: bateria, conexões e fiação",
+          "paragraphs": [
+            "Primeiro testei a bateria: não era a bateria. Depois testei as conexões e a fiação: também não era."
+          ],
+          "watch": {
+            "seconds": 14,
+            "label": "Ver os primeiros testes (0:14)"
+          }
+        },
+        {
+          "heading": "Passo 2: testar o motor de arranque no lugar",
+          "paragraphs": [
+            "Em seguida fiz um teste no lugar do motor de arranque, ainda no carro. Ali já deu para ver que ele não estava virando."
+          ]
+        },
+        {
+          "heading": "Passo 3: tirar o motor de arranque e testar fora do carro",
+          "paragraphs": [
+            "Desmontei, tirei o motor de arranque do carro e testei fora. O problema não era o automático (a parte que aciona o motor de arranque). Era a parte interna: a bobina e as escovas."
+          ],
+          "watch": {
+            "seconds": 24,
+            "label": "Ver o teste fora do carro (0:24)"
+          }
+        },
+        {
+          "heading": "Diagnóstico por ordem de criticidade",
+          "paragraphs": [
+            "O que facilitou foi não ir por chutômetro. A investigação segue a ordem de criticidade: do mais crítico e mais fácil de testar para o menos crítico e mais difícil.",
+            "Foi assim neste caso: bateria, depois conexões e fiação, depois o motor de arranque no lugar, e só então a desmontagem."
+          ],
+          "watch": {
+            "seconds": 34,
+            "label": "Ver a explicação da ordem (0:34)"
+          }
+        },
+        {
+          "heading": "Resumo: a ordem dos testes",
+          "items": [
+            {
+              "name": "1. Bateria",
+              "text": "Teste a bateria primeiro."
+            },
+            {
+              "name": "2. Conexões e fiação",
+              "text": "Confira terminais, conexões e fios."
+            },
+            {
+              "name": "3. Motor de arranque no lugar",
+              "text": "Veja se ele vira ainda instalado no carro."
+            },
+            {
+              "name": "4. Automático",
+              "text": "Teste o automático com o motor de arranque fora do carro."
+            },
+            {
+              "name": "5. Parte interna",
+              "text": "Verifique a bobina e as escovas do motor de arranque."
+            }
+          ]
+        },
+        {
+          "heading": "Capítulos do vídeo",
+          "chapters": [
+            {
+              "seconds": 0,
+              "label": "O problema: parecia bateria"
+            },
+            {
+              "seconds": 9,
+              "label": "Diagnósticos"
+            },
+            {
+              "seconds": 14,
+              "label": "Bateria, conexões e fiação"
+            },
+            {
+              "seconds": 19,
+              "label": "Teste no lugar do motor de arranque"
+            },
+            {
+              "seconds": 24,
+              "label": "Desmontagem e teste fora do carro"
+            },
+            {
+              "seconds": 34,
+              "label": "Ordem de criticidade"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Meu carro está pesado na partida. Pode ser só a bateria?",
+          "a": "Pode, mas nem sempre. No vídeo parecia bateria e não era: depois da bateria, testei as conexões, a fiação e o motor de arranque."
+        },
+        {
+          "q": "Por onde começar quando o carro não liga?",
+          "a": "Pela ordem de criticidade: do mais crítico e mais fácil de testar para o menos crítico e mais difícil. Bateria, conexões e fiação, motor de arranque."
+        },
+        {
+          "q": "O que é o automático do motor de arranque?",
+          "a": "É a parte que aciona o motor de arranque. No caso do vídeo, ele estava bom."
+        },
+        {
+          "q": "O que estava com defeito no vídeo?",
+          "a": "A parte interna do motor de arranque: a bobina e as escovas."
+        },
+        {
+          "q": "Preciso tirar o motor de arranque para saber o defeito?",
+          "a": "No vídeo, o teste no lugar mostrou que ele não virava, e só depois de tirar e testar fora foi possível ver que o defeito estava na parte interna."
+        }
+      ],
+      "offers": {
+        "heading": "Diagnostique o seu clássico com método",
+        "cards": [
+          {
+            "title": "AleMarco Motor",
+            "text": "Seu painel inteligente para controle de manutenções, diagnósticos e muito mais, com ferramenta de diagnóstico por sintomas.",
+            "button": "Conhecer o AleMarco Motor",
+            "url": MOTOR
+          },
+          {
+            "title": "E-book do Motor AP",
+            "text": "Faça a manutenção do seu Motor AP de forma descomplicada.",
+            "button": "Quero meu e-book agora",
+            "url": EBOOK_MOTOR
+          }
+        ]
+      }
+    },
+    en: {
+      "seoTitle": "Car cranks slowly or won’t start: diagnosis | AleMarco",
+      "title": "Car cranks slowly or won’t start: how to diagnose the starter motor",
+      "description": "Car won’t crank and looks like the battery? Follow the test order: battery, connections and wiring, starter motor, solenoid and internals.",
+      "updated": "Published on December 7, 2026",
+      "intro": [
+        "Is your car slow to crank or won’t start, and it looks like the battery? In this short video I show how I investigated a Gol that would not turn over, following a test order instead of guessing the part.",
+        "It looked like the battery, but it was not. The cause was inside the starter motor."
+      ],
+      "sections": [
+        {
+          "heading": "The problem: it looked like the battery",
+          "paragraphs": [
+            "The other day I had trouble starting this Gol and everything pointed to the battery. Not sure, I started investigating and testing, and went into the diagnostics to see what it could be."
+          ]
+        },
+        {
+          "heading": "Step 1: battery, connections and wiring",
+          "paragraphs": [
+            "First I tested the battery: it was not the battery. Then I tested the connections and the wiring: not those either."
+          ],
+          "watch": {
+            "seconds": 14,
+            "label": "Watch the first tests (0:14)"
+          }
+        },
+        {
+          "heading": "Step 2: test the starter motor in place",
+          "paragraphs": [
+            "Next I ran a test at the starter motor’s location, still on the car. There it was already clear that it was not turning."
+          ]
+        },
+        {
+          "heading": "Step 3: remove the starter motor and bench-test it",
+          "paragraphs": [
+            "I took the starter motor off the car and tested it outside. The problem was not the solenoid (the part that engages the starter). It was the inside: the coil and the brushes."
+          ],
+          "watch": {
+            "seconds": 24,
+            "label": "Watch the bench test (0:24)"
+          }
+        },
+        {
+          "heading": "Diagnosing by order of criticality",
+          "paragraphs": [
+            "What made it easier was not guessing. The investigation follows the order of criticality: from the most critical and easiest to test to the least critical and hardest.",
+            "That is how it went here: battery, then connections and wiring, then the starter motor in place, and only then removing it."
+          ],
+          "watch": {
+            "seconds": 34,
+            "label": "Watch the explanation of the order (0:34)"
+          }
+        },
+        {
+          "heading": "Summary: the test order",
+          "items": [
+            {
+              "name": "1. Battery",
+              "text": "Test the battery first."
+            },
+            {
+              "name": "2. Connections and wiring",
+              "text": "Check terminals, connections and wires."
+            },
+            {
+              "name": "3. Starter motor in place",
+              "text": "See whether it turns while still installed on the car."
+            },
+            {
+              "name": "4. Solenoid",
+              "text": "Test the solenoid with the starter motor out of the car."
+            },
+            {
+              "name": "5. Internals",
+              "text": "Check the starter motor’s coil and brushes."
+            }
+          ]
+        },
+        {
+          "heading": "Video chapters",
+          "chapters": [
+            {
+              "seconds": 0,
+              "label": "The problem: it looked like the battery"
+            },
+            {
+              "seconds": 9,
+              "label": "Diagnostics"
+            },
+            {
+              "seconds": 14,
+              "label": "Battery, connections and wiring"
+            },
+            {
+              "seconds": 19,
+              "label": "Testing the starter in place"
+            },
+            {
+              "seconds": 24,
+              "label": "Removing and bench-testing"
+            },
+            {
+              "seconds": 34,
+              "label": "Order of criticality"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "My car cranks slowly. Could it just be the battery?",
+          "a": "It could, but not always. In the video it looked like the battery and was not: after the battery I tested the connections, the wiring and the starter motor."
+        },
+        {
+          "q": "Where do I start when the car will not start?",
+          "a": "By order of criticality: from the most critical and easiest to test to the least critical and hardest. Battery, connections and wiring, starter motor."
+        },
+        {
+          "q": "What is the solenoid on a starter motor?",
+          "a": "It is the part that engages the starter motor. In the video’s case, it was fine."
+        },
+        {
+          "q": "What was faulty in the video?",
+          "a": "The inside of the starter motor: the coil and the brushes."
+        },
+        {
+          "q": "Do I need to remove the starter motor to find the fault?",
+          "a": "In the video, the in-place test showed it was not turning, and only after removing and bench-testing it was it clear the fault was inside."
+        }
+      ],
+      "offers": {
+        "heading": "Diagnose your classic with a method",
+        "cards": [
+          {
+            "title": "AleMarco Motor",
+            "text": "Your smart dashboard for maintenance control, diagnostics and more, with a symptom-based diagnostic tool.",
+            "button": "Meet AleMarco Motor",
+            "url": MOTOR
+          },
+          {
+            "title": "AP Engine e-book",
+            "text": "Maintain your AP engine the simple way.",
+            "button": "I want my e-book now",
+            "url": EBOOK_MOTOR
+          }
+        ]
+      }
+    },
+  },
 ]

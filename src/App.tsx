@@ -2279,6 +2279,22 @@ function App({ path = '/' }: { path?: string }) {
                 {language === 'pt' ? 'Guia: motor rajando ou ruim? Como testar' : 'Guide: how to test a bad engine'}
               </a>
 
+              <a
+                href={guideUrl(language, 'tampa-traseira-calafetacao-original')}
+                className="block text-sm mb-2"
+                style={{ color: '#CCCCCC', fontFamily: 'Lato, Arial, sans-serif' }}
+              >
+                {language === 'pt' ? 'Guia: calafetação original da tampa do Gol quadrado' : 'Guide: Gol quadrado trunk lid sealant'}
+              </a>
+
+              <a
+                href={guideUrl(language, 'motor-pesado-na-partida')}
+                className="block text-sm mb-2"
+                style={{ color: '#CCCCCC', fontFamily: 'Lato, Arial, sans-serif' }}
+              >
+                {language === 'pt' ? 'Guia: carro pesado na partida ou que não liga' : 'Guide: car cranks slowly or won’t start'}
+              </a>
+
               <a href={language === "en" ? "/privacidade_en.html" : "/privacidade.html"}
               className="text-sm mb-2" target= "_blank" rel="noopener noreferrer"
               style={{
