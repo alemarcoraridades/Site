@@ -266,7 +266,7 @@ export const guides: Guide[] = [
         heading: 'About to evaluate a Gol Quadrado?',
         cards: [
           { title: 'AleMarco Classics', text: 'Evaluate before you buy. Step-by-step guided flow, automatic score, full PDF report and offline use. Your first evaluation is free.', button: 'Get AleMarco Classics', url: CLASSICS },
-          { title: 'Evaluation e-book', text: 'The complete guide for beginners to evaluate classic cars with confidence.', button: 'I want to evaluate my next classic car', url: EBOOK },
+          { title: 'Evaluation e-book (Portuguese only)', text: 'The complete guide for beginners to evaluate classic cars with confidence.', button: 'I want to evaluate my next classic car', url: EBOOK },
         ],
       },
     },
@@ -298,33 +298,7 @@ export const guides: Guide[] = [
           "heading": "Passo 1: mangueiras de vácuo e entrada de ar falso",
           "paragraphs": [
             "A entrada de ar falso pode causar falha na marcha lenta e na aceleração. As mangueiras ressecam com o tempo e deixam o ar entrar, então confira se todas estão conectadas, sem folga, cumprindo a função de cada uma.",
-            "Estas são as mangueiras do carburador do vídeo. O esquema muda conforme o modelo do carburador e é fácil de encontrar na internet:"
-          ],
-          "items": [
-            {
-              "name": "Mangueira de cima",
-              "text": "Injetor de gasolina para a partida a frio, que vem do reservatório."
-            },
-            {
-              "name": "Mangueira de baixo, no canto",
-              "text": "Conecta ao filtro de ar."
-            },
-            {
-              "name": "Cápsula do segundo estágio",
-              "text": "Mangueira do vácuo do segundo estágio."
-            },
-            {
-              "name": "Distribuidor",
-              "text": "Mangueira que vem direto do distribuidor."
-            },
-            {
-              "name": "Diafragma do avanço",
-              "text": "Mangueira do avanço, ligada ao diafragma."
-            },
-            {
-              "name": "Reaproveitamento de gases",
-              "text": "Mangueira do vapor de óleo do motor."
-            }
+            "Cada carburador tem um esquema de mangueiras diferente, então procure o diagrama do modelo do seu carburador na internet e confira, uma a uma, as mangueiras ligadas ao carburador, ao coletor e ao distribuidor."
           ]
         },
         {
@@ -505,33 +479,7 @@ export const guides: Guide[] = [
           "heading": "Step 1: vacuum hoses and false air entry",
           "paragraphs": [
             "False air entry can cause misfires at idle and under acceleration. Hoses dry out over time and let air in, so check that all of them are connected, with no play, doing their job.",
-            "These are the carburetor hoses in the video. The layout changes with the carburetor model and is easy to find online:"
-          ],
-          "items": [
-            {
-              "name": "Top hose",
-              "text": "Gasoline injector for cold starts, coming from the reservoir."
-            },
-            {
-              "name": "Bottom hose, in the corner",
-              "text": "Connects to the air filter."
-            },
-            {
-              "name": "Second-stage capsule",
-              "text": "The second-stage vacuum hose."
-            },
-            {
-              "name": "Distributor",
-              "text": "The hose that comes straight from the distributor."
-            },
-            {
-              "name": "Advance diaphragm",
-              "text": "The advance hose, connected to the diaphragm."
-            },
-            {
-              "name": "Gas recirculation",
-              "text": "The engine oil vapor hose."
-            }
+            "Every carburetor has a different hose layout, so look up the diagram for your carburetor model online and check, one by one, the hoses connected to the carburetor, the intake manifold and the distributor."
           ]
         },
         {
@@ -677,12 +625,12 @@ export const guides: Guide[] = [
         "cards": [
           {
             "title": "AleMarco Motor",
-            "text": "Your smart dashboard for maintenance control, diagnostics and more, with a symptom-based diagnostic tool.",
+            "text": "Your smart dashboard for maintenance control, diagnostics and more, with a symptom-based diagnostic tool. App in Portuguese only.",
             "button": "Meet AleMarco Motor",
             "url": MOTOR
           },
           {
-            "title": "AP Engine e-book",
+            "title": "AP Engine e-book (Portuguese only)",
             "text": "Maintain your AP engine the simple way.",
             "button": "I want my e-book now",
             "url": EBOOK_MOTOR
@@ -964,7 +912,7 @@ export const guides: Guide[] = [
         "heading": "Buying a classic? Inspect it with confidence",
         "cards": [
           {
-            "title": "Inspection e-book",
+            "title": "Inspection e-book (Portuguese only)",
             "text": "Learn how to inspect a classic car before buying.",
             "button": "I want my e-book now",
             "url": EBOOK
@@ -1186,7 +1134,7 @@ export const guides: Guide[] = [
         "heading": "Inspecting a Gol quadrado? Know what is original",
         "cards": [
           {
-            "title": "Inspection e-book",
+            "title": "Inspection e-book (Portuguese only)",
             "text": "Learn how to inspect a classic car before buying.",
             "button": "I want my e-book now",
             "url": EBOOK
@@ -1489,12 +1437,12 @@ export const guides: Guide[] = [
         "cards": [
           {
             "title": "AleMarco Motor",
-            "text": "Your smart dashboard for maintenance control, diagnostics and more, with a symptom-based diagnostic tool.",
+            "text": "Your smart dashboard for maintenance control, diagnostics and more, with a symptom-based diagnostic tool. App in Portuguese only.",
             "button": "Meet AleMarco Motor",
             "url": MOTOR
           },
           {
-            "title": "AP Engine e-book",
+            "title": "AP Engine e-book (Portuguese only)",
             "text": "Maintain your AP engine the simple way.",
             "button": "I want my e-book now",
             "url": EBOOK_MOTOR

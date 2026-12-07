@@ -262,7 +262,7 @@ const translations = {
         {
           icon: "app",
           title: "Apps",
-          description: "Smart tools for evaluating and managing your classic car.",
+          description: "Smart tools for evaluating and managing your classic car. AleMarco Classics is available in English; Finder and Motor are in Portuguese only.",
           features: ["Classic cars radar", "Real-time appraisal", "Detailed reports", "Smart dashboards"],
           cta: "Discover Apps",
           action: "scroll:app-page"
@@ -270,7 +270,7 @@ const translations = {
         {
           icon: "book",
           title: "E-books",
-          description: "Comprehensive guides on evaluating and maintaining classic cars.",
+          description: "Comprehensive guides on evaluating and maintaining classic cars. In Portuguese only.",
           features: ["Exclusive content", "Detailed illustrations", "Permanent access"],
           cta: "View E-books",
           action: "scroll:ebook-page"
@@ -290,9 +290,9 @@ const translations = {
       title: "From finding to caring for your classic",
       subtitle: "Find, evaluate, and care for your classic with AleMarco Raridades tools.",
       steps: { find: "FIND", evaluate: "EVALUATE", care: "CARE" },
-      finder: { message: "Stop searching. Start finding.", description: "Find classic-car listings in one place.", cta: "Get Finder", downloads: "80 downloads in 2 weeks" },
+      finder: { message: "Stop searching. Start finding.", description: "Find classic-car listings in one place. App in Portuguese only.", cta: "Get Finder", downloads: "80 downloads in 2 weeks" },
       classics: { message: "Evaluate before you buy.", description: "Learn more about the vehicle before making your decision.", cta: "Discover Classics", downloads: "1K+ store downloads" },
-      motor: { message: "Activate the smart dashboard for your classic.", description: "Track maintenance and your vehicle history.", cta: "Discover Motor", downloads: "1.8K+ store downloads" },
+      motor: { message: "Activate the smart dashboard for your classic.", description: "Track maintenance and your vehicle history. App in Portuguese only.", cta: "Discover Motor", downloads: "1.8K+ store downloads" },
       allApps: "Explore all apps"
     },
 
@@ -314,7 +314,7 @@ const translations = {
 
     motorApps: {
       title: "AleMarco Motor",
-      subtitle: "Your Smart Dashboard to control engine maintenance, diagnosis and so on.",
+      subtitle: "Your Smart Dashboard to control engine maintenance, diagnosis and so on. App available in Portuguese only.",
       message: "Total control | in the palm of your hand",
       bullets: {
         primeiro: "✔ Critical and non-critical maintenance management",
@@ -331,7 +331,7 @@ const translations = {
 
     finderApps: {
       title: "AleMarco Finder",
-      subtitle: "Find your classic with a smart search - Everything in one place!",
+      subtitle: "Find your classic with a smart search - Everything in one place! App available in Portuguese only.",
       message: "Stop searching. Start finding!",
       bullets:
       {
@@ -347,10 +347,10 @@ const translations = {
 
     ebooks: {
       title:"Our ebooks bring together years of knowledge and practical experience",
-      message_avaliacao:"The complete guide for beginners to evaluate classic cars with confidence",
+      message_avaliacao:"The complete guide for beginners to evaluate classic cars with confidence. E-book available in Portuguese only.",
       button_avaliacao :"I want to evaluate my next classic car",
 
-      message_manutencao:"Maintain your AP engine the simple way",
+      message_manutencao:"Maintain your AP engine the simple way. E-book available in Portuguese only.",
       button_manutencao: "I want my eBook now"
 
     },
