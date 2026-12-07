@@ -2263,6 +2263,22 @@ function App({ path = '/' }: { path?: string }) {
                 {language === 'pt' ? 'Guia: como avaliar a estrutura do Gol Quadrado' : 'Guide: how to inspect a Gol Quadrado'}
               </a>
 
+              <a
+                href={guideUrl(language, 'motor-falhando-marcha-lenta')}
+                className="block text-sm mb-2"
+                style={{ color: '#CCCCCC', fontFamily: 'Lato, Arial, sans-serif' }}
+              >
+                {language === 'pt' ? 'Guia: carro falhando na marcha lenta e ao acelerar' : 'Guide: car misfiring at idle and when accelerating'}
+              </a>
+
+              <a
+                href={guideUrl(language, 'motor-ruim-como-testar')}
+                className="block text-sm mb-2"
+                style={{ color: '#CCCCCC', fontFamily: 'Lato, Arial, sans-serif' }}
+              >
+                {language === 'pt' ? 'Guia: motor rajando ou ruim? Como testar' : 'Guide: how to test a bad engine'}
+              </a>
+
               <a href={language === "en" ? "/privacidade_en.html" : "/privacidade.html"}
               className="text-sm mb-2" target= "_blank" rel="noopener noreferrer"
               style={{

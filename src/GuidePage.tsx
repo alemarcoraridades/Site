@@ -39,16 +39,13 @@ export default function GuidePage({ lang, slug }: { lang: Lang; slug: string }) 
     <aside className="my-10 p-6 rounded-xl border" style={{ backgroundColor: '#1A1F26', borderColor: `${themeColors.secondary}55` }}>
       <h2 className="text-2xl font-bold mb-3" style={{ color: '#FFFFFF', fontFamily: serif }}>{c.offers.heading}</h2>
               <Bar />
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {([
-          [c.offers.classics, guide.classicsUrl],
-          [c.offers.ebook, guide.ebookUrl],
-        ] as const).map(([o, url]) => (
+      <div className={`grid grid-cols-1 gap-5 ${c.offers.cards.length > 1 ? 'md:grid-cols-2' : ''}`}>
+        {c.offers.cards.map((o) => (
           <div key={o.title} className="p-5 rounded-lg flex flex-col" style={{ backgroundColor: '#0F1419', border: `1px solid ${themeColors.secondary}33` }}>
             <h3 className="text-lg font-bold mb-2" style={{ color: '#FFFFFF' }}>{o.title}</h3>
             <p className="mb-5 flex-1" style={{ lineHeight: 1.7 }}>{o.text}</p>
             <a
-              href={utm(url, `${guide.slug}-${lang}`)}
+              href={utm(o.url, `${guide.slug}-${lang}`)}
               target="_blank"
               rel="noopener noreferrer"
               className="block text-center px-5 py-3 rounded-lg font-medium"
@@ -134,6 +131,18 @@ export default function GuidePage({ lang, slug }: { lang: Lang; slug: string }) 
                   <figcaption className="mt-2 text-sm" style={{ color: '#AAAAAA' }}>{f.caption}</figcaption>
                 </figure>
               ))}
+              {s.chapters && (
+                <ul className="mb-4 space-y-2" style={{ listStyle: 'none', padding: 0 }}>
+                  {s.chapters.map((ch) => (
+                    <li key={ch.seconds}>
+                      <a href={`${watch}?t=${ch.seconds}`} target="_blank" rel="noopener noreferrer" style={link}>
+                        {Math.floor(ch.seconds / 60)}:{String(ch.seconds % 60).padStart(2, '0')}
+                      </a>{' '}
+                      {ch.label}
+                    </li>
+                  ))}
+                </ul>
+              )}
               {s.watch && (
                 <p>
                   <a href={`${watch}?t=${s.watch.seconds}`} target="_blank" rel="noopener noreferrer" style={link}>

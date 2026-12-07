@@ -21,6 +21,7 @@ export interface Section {
   paragraphs?: string[]
   offer?: boolean
   figures?: Figure[]
+  chapters?: { seconds: number; label: string }[]
   items?: { name: string; text: string }[]
   watch?: { seconds: number; label: string }
 }
@@ -35,30 +36,32 @@ export interface GuideText {
   faq: { q: string; a: string }[]
   offers: {
     heading: string
-    classics: { title: string; text: string; button: string }
-    ebook: { title: string; text: string; button: string }
+    cards: { title: string; text: string; button: string; url: string }[]
   }
 }
 
 export interface Guide {
   slug: string
+  dir: string
   videoId: string
   datePublished: string
-  image: string
-  classicsUrl: string
-  ebookUrl: string
+  image?: string
   pt: GuideText
   en: GuideText
 }
 
+const CLASSICS = 'https://sonhocarroantigo.com.br/alemarco-classics'
+const EBOOK = 'https://sonhocarroantigo.com.br/carroantigo'
+const MOTOR = 'https://sonhocarroantigo.com.br/alemarco-motor'
+const EBOOK_MOTOR = 'https://sonhocarroantigo.com.br/motorap'
+
 export const guides: Guide[] = [
   {
     slug: 'estrutura',
+    dir: 'gol-quadrado',
     videoId: 'VgQiG75be2o',
     datePublished: '2026-12-06',
     image: '/gol-quadrado/gol-quadrado-etiquetas-cofre-do-motor.jpg',
-    classicsUrl: 'https://sonhocarroantigo.com.br/alemarco-classics',
-    ebookUrl: 'https://sonhocarroantigo.com.br/carroantigo',
     pt: {
       seoTitle: 'Como avaliar a estrutura do Gol Quadrado | AleMarco',
       title: 'Como avaliar a estrutura do Gol Quadrado antes de comprar',
@@ -160,16 +163,10 @@ export const guides: Guide[] = [
       ],
       offers: {
         heading: 'Vai avaliar um Gol Quadrado?',
-        classics: {
-          title: 'AleMarco Classics',
-          text: 'Avalie antes de comprar. Fluxo guiado passo a passo, score automático, relatório completo em PDF e funcionamento offline. A primeira avaliação é grátis.',
-          button: 'Baixar o AleMarco Classics',
-        },
-        ebook: {
-          title: 'E-book de avaliação',
-          text: 'O guia completo para iniciantes avaliarem carros antigos com segurança.',
-          button: 'Quero avaliar meu próximo carro antigo',
-        },
+        cards: [
+          { title: 'AleMarco Classics', text: 'Avalie antes de comprar. Fluxo guiado passo a passo, score automático, relatório completo em PDF e funcionamento offline. A primeira avaliação é grátis.', button: 'Baixar o AleMarco Classics', url: CLASSICS },
+          { title: 'E-book de avaliação', text: 'O guia completo para iniciantes avaliarem carros antigos com segurança.', button: 'Quero avaliar meu próximo carro antigo', url: EBOOK },
+        ],
       },
     },
     en: {
@@ -204,7 +201,6 @@ export const guides: Guide[] = [
           figures: [
             photo('gol-quadrado-assoalho-visto-de-baixo', 750, 1000, 'Underside of a car on a lift, showing the floor pan, fuel tank, exhaust and rear axle', 'The floor pan seen from below, on a lift: the best position to check for rust, repairs and cracks.'),
             photo('gol-quadrado-caixa-de-roda-fibra-de-vidro', 1200, 675, 'Painted fiberglass mat repair in a wheel well', 'Wheel well repaired with fiberglass. Be wary of this kind of repair.'),
-            photo('gol-quadrado-assoalho-carpete-levantado', 1200, 900, 'Carpet lifted to show the sheet-metal floor and sound-deadening pads inside the car', 'Carpet lifted to check the condition of the sheet-metal floor.'),
           ],
         },
         {
@@ -268,17 +264,719 @@ export const guides: Guide[] = [
       ],
       offers: {
         heading: 'About to evaluate a Gol Quadrado?',
-        classics: {
-          title: 'AleMarco Classics',
-          text: 'Evaluate before you buy. Step-by-step guided flow, automatic score, full PDF report and offline use. Your first evaluation is free.',
-          button: 'Get AleMarco Classics',
-        },
-        ebook: {
-          title: 'Evaluation e-book',
-          text: 'The complete guide for beginners to evaluate classic cars with confidence.',
-          button: 'I want to evaluate my next classic car',
-        },
+        cards: [
+          { title: 'AleMarco Classics', text: 'Evaluate before you buy. Step-by-step guided flow, automatic score, full PDF report and offline use. Your first evaluation is free.', button: 'Get AleMarco Classics', url: CLASSICS },
+          { title: 'Evaluation e-book', text: 'The complete guide for beginners to evaluate classic cars with confidence.', button: 'I want to evaluate my next classic car', url: EBOOK },
+        ],
       },
+    },
+  },
+  {
+    slug: 'motor-falhando-marcha-lenta',
+    dir: 'guias',
+    videoId: 'hyTPykZVRsY',
+    datePublished: '2026-12-06',
+    pt: {
+      "seoTitle": "Carro falhando na lenta e ao acelerar | AleMarco",
+      "title": "Carro a carburador falhando na marcha lenta e ao acelerar: diagnóstico passo a passo",
+      "description": "Diagnóstico básico para carro a carburador que falha na marcha lenta ou ao acelerar: mangueiras de vácuo, velas, cabos e regulagem da lenta.",
+      "updated": "Publicado em 6 de dezembro de 2026",
+      "intro": [
+        "Seu carro não dá marcha lenta? Neste vídeo mostro um diagnóstico básico de falhas no funcionamento do motor e na marcha lenta, que qualquer pessoa pode fazer. Você pode estar achando que o problema é só o carburador, mas existe uma sequência importante de verificações.",
+        "Se o motor do seu carro está falhando, assista até o final. O diagnóstico vale para carros a carburador, como os Gols quadradinhos e outros que usam esse sistema."
+      ],
+      "sections": [
+        {
+          "heading": "Antes de começar",
+          "paragraphs": [
+            "No vídeo uso um carburador Brosol TLDZ a álcool, original e mecânico (não é eletrônico), com o filtro de ar removido.",
+            "O diagnóstico parte de um pré-requisito: o carburador precisa estar em boas condições, limpo e com o kit de reparo novo, principalmente a junta de base.",
+            "Ao tirar o filtro de ar, tampe a mangueira que liga o carburador à válvula do filtro. Assim você evita entrada de ar falso durante o teste."
+          ]
+        },
+        {
+          "heading": "Passo 1: mangueiras de vácuo e entrada de ar falso",
+          "paragraphs": [
+            "A entrada de ar falso pode causar falha na marcha lenta e na aceleração. As mangueiras ressecam com o tempo e deixam o ar entrar, então confira se todas estão conectadas, sem folga, cumprindo a função de cada uma.",
+            "Estas são as mangueiras do carburador do vídeo. O esquema muda conforme o modelo do carburador e é fácil de encontrar na internet:"
+          ],
+          "items": [
+            {
+              "name": "Mangueira de cima",
+              "text": "Injetor de gasolina para a partida a frio, que vem do reservatório."
+            },
+            {
+              "name": "Mangueira de baixo, no canto",
+              "text": "Conecta ao filtro de ar."
+            },
+            {
+              "name": "Cápsula do segundo estágio",
+              "text": "Mangueira do vácuo do segundo estágio."
+            },
+            {
+              "name": "Distribuidor",
+              "text": "Mangueira que vem direto do distribuidor."
+            },
+            {
+              "name": "Diafragma do avanço",
+              "text": "Mangueira do avanço, ligada ao diafragma."
+            },
+            {
+              "name": "Reaproveitamento de gases",
+              "text": "Mangueira do vapor de óleo do motor."
+            }
+          ]
+        },
+        {
+          "heading": "Passo 2: giclês de ar",
+          "paragraphs": [
+            "Aplique um spray direto nos dois giclês de ar do carburador. Se houver algum cisco parado, ele sai."
+          ]
+        },
+        {
+          "heading": "Passo 3: ignição, velas e cabos",
+          "paragraphs": [
+            "Para separar o problema de ignição do de carburação, solte os cabos de vela.",
+            "Com o motor em marcha lenta, retire os cabos um por um e observe a rotação. Se a rotação cair, aquele cilindro está funcionando bem. Se não mudar, vale suspeitar da vela ou do cabo daquele cilindro.",
+            "Vela ou cabo defeituoso faz o carro perder a marcha lenta boa e linear: o motor falha e não responde ao acelerar. No vídeo, a rotação caiu nos quatro cilindros, então as quatro velas e os cabos estavam bons."
+          ],
+          "watch": {
+            "seconds": 371,
+            "label": "Ver o teste das velas (6:11)"
+          }
+        },
+        {
+          "heading": "O defeito do vídeo: mangueira do hidrovácuo rachada",
+          "paragraphs": [
+            "A causa estava na mangueira do hidrovácuo, que rachou e deixava entrar ar falso. Com fita isolante tampando a rachadura, a marcha lenta estabilizava; sem a fita, a aceleração ficava instável.",
+            "É muito comum essa mangueira rachar. Ela sofre torção, e o aquecimento do coletor a resseca até romper.",
+            "Para consertar, cortei a ponta danificada, reconectei a mangueira e apertei a braçadeira. O motor voltou ao normal.",
+            "O coletor forma uma câmara de vácuo. Com entrada de ar falso, o vácuo do motor aspirado, que puxa o ar misturado com o combustível, fica atrapalhado."
+          ],
+          "watch": {
+            "seconds": 474,
+            "label": "Ver o defeito no vídeo (7:54)"
+          }
+        },
+        {
+          "heading": "Regulagem da marcha lenta",
+          "paragraphs": [
+            "Atrás do carburador há uma chavinha que regula a posição da borboleta e aumenta ou diminui a marcha lenta.",
+            "O ideal é entre 900 e 950 rpm. Com o motor ainda frio, a rotação deve ficar um pouco mais alta. No vídeo, com o motor quente, deixei em 900 rpm, porque gosto da marcha lenta um pouco mais baixa."
+          ],
+          "watch": {
+            "seconds": 682,
+            "label": "Ver a regulagem da lenta (11:22)"
+          }
+        },
+        {
+          "heading": "Resumo do diagnóstico",
+          "paragraphs": [
+            "Na minha experiência, de 90% a 95% dos problemas de marcha lenta e de progressão de aceleração em carros a carburador esbarram em algum desses pontos. Esta é a sequência do vídeo:"
+          ],
+          "items": [
+            {
+              "name": "1. Carburador em ordem",
+              "text": "Limpo e com o kit de reparo novo, principalmente a junta de base."
+            },
+            {
+              "name": "2. Mangueiras de vácuo",
+              "text": "Sem entrada de ar falso."
+            },
+            {
+              "name": "3. Velas e cabos",
+              "text": "Sem nenhum defeito na ignição."
+            },
+            {
+              "name": "4. Mangueira do hidrovácuo",
+              "text": "Sem rachaduras."
+            }
+          ]
+        },
+        {
+          "heading": "Capítulos do vídeo",
+          "chapters": [
+            {
+              "seconds": 61,
+              "label": "Preparação e carburador"
+            },
+            {
+              "seconds": 95,
+              "label": "Mangueiras de vácuo"
+            },
+            {
+              "seconds": 210,
+              "label": "Giclês de ar"
+            },
+            {
+              "seconds": 246,
+              "label": "Isolar a ignição: cabos de vela"
+            },
+            {
+              "seconds": 330,
+              "label": "Carro ligado: sem marcha lenta"
+            },
+            {
+              "seconds": 371,
+              "label": "Teste das velas"
+            },
+            {
+              "seconds": 474,
+              "label": "O defeito: mangueira do hidrovácuo"
+            },
+            {
+              "seconds": 579,
+              "label": "Reparo da mangueira"
+            },
+            {
+              "seconds": 682,
+              "label": "Regulagem da marcha lenta"
+            },
+            {
+              "seconds": 789,
+              "label": "Resumo do diagnóstico"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Meu carro não mantém a marcha lenta. Por onde começar?",
+          "a": "Confirme que o carburador está em boas condições, procure entrada de ar falso nas mangueiras de vácuo, teste as velas e os cabos e, por fim, verifique a mangueira do hidrovácuo."
+        },
+        {
+          "q": "O que causa falha na marcha lenta e ao acelerar em carro a carburador?",
+          "a": "Entrada de ar falso (mangueiras ressecadas ou rachadas, como a do hidrovácuo), velas ou cabos defeituosos e carburador sujo ou sem o kit de reparo em dia."
+        },
+        {
+          "q": "Como saber se uma vela ou um cabo está com defeito?",
+          "a": "Com o motor em marcha lenta, retire os cabos de vela um por um. Se a rotação cair, o cilindro está funcionando bem. Se não mudar, suspeite da vela ou do cabo daquele cilindro."
+        },
+        {
+          "q": "A mangueira do hidrovácuo racha com frequência?",
+          "a": "Sim, é muito comum. Ela sofre torção e o aquecimento do coletor a resseca até romper."
+        },
+        {
+          "q": "Qual é a rotação ideal da marcha lenta?",
+          "a": "Entre 900 e 950 rpm. Com o motor frio, um pouco mais alta."
+        },
+        {
+          "q": "Esse diagnóstico vale para o Gol quadrado?",
+          "a": "Vale para carros a carburador, como os Gols quadradinhos e outros que usam esse sistema."
+        }
+      ],
+      "offers": {
+        "heading": "Cuide do motor do seu clássico",
+        "cards": [
+          {
+            "title": "AleMarco Motor",
+            "text": "Seu painel inteligente para controle de manutenções, diagnósticos e muito mais, com ferramenta de diagnóstico por sintomas.",
+            "button": "Conhecer o AleMarco Motor",
+            "url": MOTOR
+          },
+          {
+            "title": "E-book do Motor AP",
+            "text": "Faça a manutenção do seu Motor AP de forma descomplicada.",
+            "button": "Quero meu e-book agora",
+            "url": EBOOK_MOTOR
+          }
+        ]
+      }
+    },
+    en: {
+      "seoTitle": "Car misfiring at idle and under acceleration | AleMarco",
+      "title": "Carbureted car misfiring at idle and when accelerating: step-by-step diagnosis",
+      "description": "Basic diagnosis for a carbureted car that misfires at idle or when accelerating: vacuum hoses, spark plugs, wires and idle adjustment.",
+      "updated": "Published on December 6, 2026",
+      "intro": [
+        "Does your car not idle? In this video I show a basic diagnosis of engine misfires and idle problems that anyone can do. You may think the problem is just the carburetor, but there is an important sequence of checks.",
+        "If your engine is misfiring, watch until the end. The diagnosis applies to carbureted cars, such as the square-body Gols and others that use this system."
+      ],
+      "sections": [
+        {
+          "heading": "Before you start",
+          "paragraphs": [
+            "In the video I use an original, mechanical (not electronic) Brosol TLDZ carburetor running on ethanol, with the air filter removed.",
+            "The diagnosis assumes one prerequisite: the carburetor must be in good condition, clean and with a new repair kit, especially the base gasket.",
+            "When you remove the air filter, plug the hose that connects the carburetor to the filter valve. This avoids false air entry during the test."
+          ]
+        },
+        {
+          "heading": "Step 1: vacuum hoses and false air entry",
+          "paragraphs": [
+            "False air entry can cause misfires at idle and under acceleration. Hoses dry out over time and let air in, so check that all of them are connected, with no play, doing their job.",
+            "These are the carburetor hoses in the video. The layout changes with the carburetor model and is easy to find online:"
+          ],
+          "items": [
+            {
+              "name": "Top hose",
+              "text": "Gasoline injector for cold starts, coming from the reservoir."
+            },
+            {
+              "name": "Bottom hose, in the corner",
+              "text": "Connects to the air filter."
+            },
+            {
+              "name": "Second-stage capsule",
+              "text": "The second-stage vacuum hose."
+            },
+            {
+              "name": "Distributor",
+              "text": "The hose that comes straight from the distributor."
+            },
+            {
+              "name": "Advance diaphragm",
+              "text": "The advance hose, connected to the diaphragm."
+            },
+            {
+              "name": "Gas recirculation",
+              "text": "The engine oil vapor hose."
+            }
+          ]
+        },
+        {
+          "heading": "Step 2: air jets",
+          "paragraphs": [
+            "Spray directly into the two air jets of the carburetor. If any debris is stuck, it comes out."
+          ]
+        },
+        {
+          "heading": "Step 3: ignition, spark plugs and wires",
+          "paragraphs": [
+            "To separate an ignition problem from a carburetion problem, disconnect the spark plug wires.",
+            "With the engine idling, pull the wires one by one and watch the revs. If the revs drop, that cylinder is working well. If nothing changes, suspect the spark plug or wire of that cylinder.",
+            "A faulty plug or wire makes the car lose a good, linear idle: the engine misfires and does not respond when you accelerate. In the video the revs dropped on all four cylinders, so the four plugs and the wires were fine."
+          ],
+          "watch": {
+            "seconds": 371,
+            "label": "Watch the spark plug test (6:11)"
+          }
+        },
+        {
+          "heading": "The fault in the video: a cracked hydrovac hose",
+          "paragraphs": [
+            "The cause was the hydrovac (brake booster) hose, which had cracked and let false air in. With electrical tape over the crack, the idle stabilized; without it, acceleration was unstable.",
+            "This hose cracks very often. It gets twisted, and the heat from the intake manifold dries it out until it breaks.",
+            "To fix it, I cut off the damaged end, reconnected the hose and tightened the clamp. The engine went back to normal.",
+            "The intake manifold forms a vacuum chamber. With false air entry, the vacuum of the naturally aspirated engine, which draws in air mixed with fuel, is disturbed."
+          ],
+          "watch": {
+            "seconds": 474,
+            "label": "Watch the fault in the video (7:54)"
+          }
+        },
+        {
+          "heading": "Idle adjustment",
+          "paragraphs": [
+            "Behind the carburetor there is a small screw that sets the throttle plate position and raises or lowers the idle.",
+            "The ideal is between 900 and 950 rpm. With a cold engine, the revs should be a little higher. In the video, with the engine warm, I left it at 900 rpm, because I like the idle slightly lower."
+          ],
+          "watch": {
+            "seconds": 682,
+            "label": "Watch the idle adjustment (11:22)"
+          }
+        },
+        {
+          "heading": "Diagnosis summary",
+          "paragraphs": [
+            "In my experience, 90% to 95% of idle and acceleration-progression problems in carbureted cars come down to one of these points. This is the sequence in the video:"
+          ],
+          "items": [
+            {
+              "name": "1. Carburetor in order",
+              "text": "Clean and with a new repair kit, especially the base gasket."
+            },
+            {
+              "name": "2. Vacuum hoses",
+              "text": "No false air entry."
+            },
+            {
+              "name": "3. Spark plugs and wires",
+              "text": "No ignition faults."
+            },
+            {
+              "name": "4. Hydrovac hose",
+              "text": "No cracks."
+            }
+          ]
+        },
+        {
+          "heading": "Video chapters",
+          "chapters": [
+            {
+              "seconds": 61,
+              "label": "Setup and carburetor"
+            },
+            {
+              "seconds": 95,
+              "label": "Vacuum hoses"
+            },
+            {
+              "seconds": 210,
+              "label": "Air jets"
+            },
+            {
+              "seconds": 246,
+              "label": "Isolating the ignition: spark plug wires"
+            },
+            {
+              "seconds": 330,
+              "label": "Engine running: no idle"
+            },
+            {
+              "seconds": 371,
+              "label": "Spark plug test"
+            },
+            {
+              "seconds": 474,
+              "label": "The fault: hydrovac hose"
+            },
+            {
+              "seconds": 579,
+              "label": "Repairing the hose"
+            },
+            {
+              "seconds": 682,
+              "label": "Idle adjustment"
+            },
+            {
+              "seconds": 789,
+              "label": "Diagnosis summary"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "My car won’t hold its idle. Where do I start?",
+          "a": "Confirm the carburetor is in good condition, look for false air entry in the vacuum hoses, test the spark plugs and wires and, finally, check the hydrovac hose."
+        },
+        {
+          "q": "What causes misfires at idle and when accelerating in a carbureted car?",
+          "a": "False air entry (dried or cracked hoses, such as the hydrovac hose), faulty spark plugs or wires, and a dirty carburetor or one without an up-to-date repair kit."
+        },
+        {
+          "q": "How can I tell if a spark plug or wire is faulty?",
+          "a": "With the engine idling, pull the spark plug wires one by one. If the revs drop, the cylinder is working well. If nothing changes, suspect the plug or wire of that cylinder."
+        },
+        {
+          "q": "Does the hydrovac hose crack often?",
+          "a": "Yes, very often. It gets twisted, and the heat from the intake manifold dries it out until it breaks."
+        },
+        {
+          "q": "What is the ideal idle speed?",
+          "a": "Between 900 and 950 rpm. A little higher when the engine is cold."
+        },
+        {
+          "q": "Does this diagnosis apply to the square-body Gol?",
+          "a": "It applies to carbureted cars, such as the square-body Gols and others that use this system."
+        }
+      ],
+      "offers": {
+        "heading": "Take care of your classic’s engine",
+        "cards": [
+          {
+            "title": "AleMarco Motor",
+            "text": "Your smart dashboard for maintenance control, diagnostics and more, with a symptom-based diagnostic tool.",
+            "button": "Meet AleMarco Motor",
+            "url": MOTOR
+          },
+          {
+            "title": "AP Engine e-book",
+            "text": "Maintain your AP engine the simple way.",
+            "button": "I want my e-book now",
+            "url": EBOOK_MOTOR
+          }
+        ]
+      }
+    },
+  },
+  {
+    slug: 'motor-ruim-como-testar',
+    dir: 'guias',
+    videoId: 'nTfG-o1lgTk',
+    datePublished: '2026-12-06',
+    pt: {
+      "seoTitle": "Motor rajando ou ruim? Como testar | AleMarco",
+      "title": "Motor rajando ou ruim? Como testar o motor do carro com o motor frio",
+      "description": "Teste simples para saber se o motor do carro está ruim: óleo na vareta, borra na tampa, barulho na partida a frio, escapamento e aceleração.",
+      "updated": "Publicado em 6 de dezembro de 2026",
+      "intro": [
+        "Você quer saber se o motor do carro está ruim ou não? Neste vídeo curto mostro uma sequência de testes simples, que você pode fazer em minutos, antes de comprar ou ao desconfiar do seu carro."
+      ],
+      "sections": [
+        {
+          "heading": "Primeiro: o motor precisa estar frio",
+          "paragraphs": [
+            "Não faça o teste com o motor quente. O motor frio entrega sinais de desgaste que desaparecem depois que ele esquenta."
+          ]
+        },
+        {
+          "heading": "1. Vareta de óleo",
+          "paragraphs": [
+            "Puxe a vareta de óleo e verifique o óleo. Ele não pode estar nem muito grosso nem muito fino: a viscosidade precisa estar normal."
+          ]
+        },
+        {
+          "heading": "2. Tampa de óleo",
+          "paragraphs": [
+            "Tire a tampa do bocal de óleo e veja se não há borra por dentro dela."
+          ]
+        },
+        {
+          "heading": "3. Partida a frio",
+          "paragraphs": [
+            "Dê a partida com o motor frio. Se o desgaste for muito grande e já acentuado, o motor faz um barulho bem alto na partida inicial, até a lubrificação do óleo subir. Assim você já consegue identificar um desgaste grave."
+          ]
+        },
+        {
+          "heading": "4. Escapamento",
+          "paragraphs": [
+            "Com o carro ligado, vá até o escapamento. Dependendo do carro, é normal sair um pouco de fumaça na hora que liga, principalmente em carros a gasolina.",
+            "Passe o dedo por dentro do escapamento e veja se há borra de óleo. Em carros a gasolina o interior fica preto e isso é normal. Em carros a álcool fica mais limpo. Borra de óleo, porém, não pode ter."
+          ]
+        },
+        {
+          "heading": "5. Aceleração em várias faixas de rotação",
+          "paragraphs": [
+            "Volte para a frente do carro e acelere em várias faixas de rotação: 2.000, 3.000, 4.000 e 5.000 giros. Não pode haver nenhum barulho estranho, como batida de biela ou batida de bronzina."
+          ]
+        },
+        {
+          "heading": "Resumo dos sinais de motor ruim",
+          "items": [
+            {
+              "name": "Óleo",
+              "text": "Muito grosso ou muito fino na vareta."
+            },
+            {
+              "name": "Tampa de óleo",
+              "text": "Borra por dentro."
+            },
+            {
+              "name": "Partida a frio",
+              "text": "Barulho alto no início, até o óleo lubrificar."
+            },
+            {
+              "name": "Escapamento",
+              "text": "Borra de óleo por dentro."
+            },
+            {
+              "name": "Aceleração",
+              "text": "Batida de biela ou de bronzina em qualquer faixa de rotação."
+            }
+          ]
+        },
+        {
+          "heading": "Capítulos do vídeo",
+          "chapters": [
+            {
+              "seconds": 0,
+              "label": "Antes de tudo: motor frio"
+            },
+            {
+              "seconds": 4,
+              "label": "Vareta de óleo"
+            },
+            {
+              "seconds": 12,
+              "label": "Tampa de óleo"
+            },
+            {
+              "seconds": 18,
+              "label": "Partida a frio"
+            },
+            {
+              "seconds": 34,
+              "label": "Escapamento"
+            },
+            {
+              "seconds": 53,
+              "label": "Aceleração em várias rotações"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Como saber se o motor do carro está ruim?",
+          "a": "Com o motor frio, confira o óleo na vareta, a borra na tampa de óleo, o barulho na partida, a borra no escapamento e se há batidas ao acelerar entre 2.000 e 5.000 giros."
+        },
+        {
+          "q": "Por que testar com o motor frio?",
+          "a": "Porque o desgaste aparece na partida a frio, quando o óleo ainda não lubrificou tudo. Com o motor quente, esses sinais podem sumir."
+        },
+        {
+          "q": "É normal sair fumaça do escapamento ao ligar?",
+          "a": "Dependendo do carro, sim, principalmente em carros a gasolina. O que não pode haver é borra de óleo dentro do escapamento."
+        },
+        {
+          "q": "O escapamento preto é sinal de problema?",
+          "a": "Em carros a gasolina o interior preto é normal. Em carros a álcool costuma ser mais limpo."
+        },
+        {
+          "q": "Que barulhos indicam problema ao acelerar?",
+          "a": "Batida de biela e batida de bronzina, entre outros ruídos estranhos, em qualquer faixa de rotação."
+        }
+      ],
+      "offers": {
+        "heading": "Vai comprar um clássico? Avalie com segurança",
+        "cards": [
+          {
+            "title": "E-book de avaliação",
+            "text": "Aprenda a avaliar um carro antigo antes de comprar.",
+            "button": "Quero meu e-book agora",
+            "url": EBOOK
+          },
+          {
+            "title": "AleMarco Classics",
+            "text": "O app para quem tem e ama carro antigo.",
+            "button": "Conhecer o AleMarco Classics",
+            "url": CLASSICS
+          }
+        ]
+      }
+    },
+    en: {
+      "seoTitle": "Bad or worn engine? How to test it | AleMarco",
+      "title": "Bad or worn engine? How to test a car engine from cold",
+      "description": "A simple test to tell if a car engine is bad: dipstick oil, sludge under the cap, cold-start noise, exhaust and revving.",
+      "updated": "Published on December 6, 2026",
+      "intro": [
+        "Want to know whether a car engine is bad or not? In this short video I show a sequence of simple tests you can do in minutes, before buying or when you suspect your car."
+      ],
+      "sections": [
+        {
+          "heading": "First: the engine must be cold",
+          "paragraphs": [
+            "Do not run the test on a warm engine. A cold engine shows signs of wear that disappear once it warms up."
+          ]
+        },
+        {
+          "heading": "1. Dipstick",
+          "paragraphs": [
+            "Pull the dipstick and check the oil. It must be neither too thick nor too thin: the viscosity has to be normal."
+          ]
+        },
+        {
+          "heading": "2. Oil filler cap",
+          "paragraphs": [
+            "Remove the oil filler cap and check for sludge on the inside."
+          ]
+        },
+        {
+          "heading": "3. Cold start",
+          "paragraphs": [
+            "Start the engine from cold. If wear is heavy and already pronounced, the engine makes a very loud noise on the first start, until oil pressure builds up. That way you can already spot serious wear."
+          ]
+        },
+        {
+          "heading": "4. Exhaust",
+          "paragraphs": [
+            "With the engine running, go to the tailpipe. Depending on the car, a little smoke at start-up is normal, especially on petrol cars.",
+            "Run a finger inside the tailpipe and check for oily sludge. On petrol cars the inside is black and that is normal. On ethanol cars it is cleaner. Oily sludge, however, must not be there."
+          ]
+        },
+        {
+          "heading": "5. Revving through the range",
+          "paragraphs": [
+            "Back at the front, rev the engine at several speeds: 2,000, 3,000, 4,000 and 5,000 rpm. There must be no strange noise, such as rod knock or bearing knock."
+          ]
+        },
+        {
+          "heading": "Summary of bad-engine signs",
+          "items": [
+            {
+              "name": "Oil",
+              "text": "Too thick or too thin on the dipstick."
+            },
+            {
+              "name": "Oil filler cap",
+              "text": "Sludge inside."
+            },
+            {
+              "name": "Cold start",
+              "text": "Loud noise at first, until the oil lubricates."
+            },
+            {
+              "name": "Exhaust",
+              "text": "Oily sludge inside the tailpipe."
+            },
+            {
+              "name": "Revving",
+              "text": "Rod or bearing knock at any speed."
+            }
+          ]
+        },
+        {
+          "heading": "Video chapters",
+          "chapters": [
+            {
+              "seconds": 0,
+              "label": "Before anything: cold engine"
+            },
+            {
+              "seconds": 4,
+              "label": "Dipstick"
+            },
+            {
+              "seconds": 12,
+              "label": "Oil filler cap"
+            },
+            {
+              "seconds": 18,
+              "label": "Cold start"
+            },
+            {
+              "seconds": 34,
+              "label": "Exhaust"
+            },
+            {
+              "seconds": 53,
+              "label": "Revving through the range"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "How do I know if a car engine is bad?",
+          "a": "With a cold engine, check the dipstick oil, sludge under the oil cap, start-up noise, sludge in the exhaust and any knocking when revving between 2,000 and 5,000 rpm."
+        },
+        {
+          "q": "Why test with a cold engine?",
+          "a": "Because wear shows on a cold start, before oil has reached everything. On a warm engine these signs can disappear."
+        },
+        {
+          "q": "Is smoke from the exhaust at start-up normal?",
+          "a": "Depending on the car, yes, especially on petrol cars. Oily sludge inside the tailpipe is what must not be there."
+        },
+        {
+          "q": "Is a black tailpipe a problem?",
+          "a": "On petrol cars a black interior is normal. On ethanol cars it is usually cleaner."
+        },
+        {
+          "q": "Which noises signal a problem when revving?",
+          "a": "Rod knock and bearing knock, among other strange noises, at any speed."
+        }
+      ],
+      "offers": {
+        "heading": "Buying a classic? Inspect it with confidence",
+        "cards": [
+          {
+            "title": "Inspection e-book",
+            "text": "Learn how to inspect a classic car before buying.",
+            "button": "I want my e-book now",
+            "url": EBOOK
+          },
+          {
+            "title": "AleMarco Classics",
+            "text": "The app for people who own and love classic cars.",
+            "button": "Meet AleMarco Classics",
+            "url": CLASSICS
+          }
+        ]
+      }
     },
   },
 ]

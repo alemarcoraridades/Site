@@ -50,13 +50,16 @@ export const pageUrl = (lang: Lang, view: View) => {
   return parts.length ? `/${parts.join('/')}/` : '/'
 }
 
-export const guideUrl = (lang: Lang, slug: string) => `/${lang === 'en' ? 'en/' : ''}gol-quadrado/${slug}/`
+export const guideUrl = (lang: Lang, slug: string) => {
+  const dir = guides.find((g) => g.slug === slug)?.dir ?? 'guias'
+  return `/${lang === 'en' ? 'en/' : ''}${dir}/${slug}/`
+}
 
 export const parsePath = (path: string): { lang: Lang; view: View; guide: string | null } => {
   const parts = path.split('/').filter((p) => p && p !== 'index.html')
   const lang: Lang = parts[0] === 'en' ? 'en' : 'pt'
   const rest = lang === 'en' ? parts.slice(1) : parts
-  if (rest[0] === 'gol-quadrado' && guides.some((g) => g.slug === rest[1])) {
+  if (guides.some((g) => g.dir === rest[0] && g.slug === rest[1])) {
     return { lang, view: 'home', guide: rest[1] }
   }
   const slug = rest[0] ?? ''
