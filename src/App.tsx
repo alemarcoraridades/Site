@@ -22,6 +22,7 @@ import themeColors from './styles/colors';
 import fonts from './styles/fonts'; 
 import './styles/typography.css';
 import { parsePath, pageUrl, guideUrl, type View } from './seo';
+import AppFaq from './AppFaq';
 
 
 
@@ -1409,6 +1410,9 @@ function App({ path = '/' }: { path?: string }) {
     </div>
   </div>
 </section>
+<AppFaq app="classics" lang={language} />
+<AppFaq app="motor" lang={language} />
+<AppFaq app="finder" lang={language} />
 </>
 )}
 
@@ -1527,6 +1531,7 @@ function App({ path = '/' }: { path?: string }) {
     </div>
   </div>
 </section>
+<AppFaq app="finder" lang={language} />
 </>
 )}
 
@@ -1650,6 +1655,7 @@ function App({ path = '/' }: { path?: string }) {
     </div>
  </div>
 </section>
+<AppFaq app="motor" lang={language} />
 </>
 )}
 
@@ -1767,6 +1773,7 @@ function App({ path = '/' }: { path?: string }) {
     </div>
   </div>
 </section>
+<AppFaq app="classics" lang={language} />
 </>
 )}
 
