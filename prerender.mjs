@@ -17,17 +17,19 @@ const set = (html, regex, value) => {
 
 // Dados estruturados (schema.org): só informações que também aparecem no site.
 const org = { '@id': `${site}/#org` }
-const app = (name, apple, android) => ({
+const app = (name, apple, android, category) => ({
   '@type': 'SoftwareApplication',
   name,
+  applicationCategory: category,
   operatingSystem: 'iOS, Android',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
   publisher: org,
   sameAs: [apple, `https://play.google.com/store/apps/details?id=${android}`],
 })
 const apps = {
-  finder: app('AleMarco Finder', 'https://apps.apple.com/br/app/alemarco-finder/id6795579241', 'com.alemarco.finder'),
-  motor: app('AleMarco Motor', 'https://apps.apple.com/br/app/alemarco-motor/id6762020003', 'com.alemarco.motor'),
-  classics: app('AleMarco Classics', 'https://apps.apple.com/us/app/alemarco-classics/id6751519748', 'com.alemarco.classics'),
+  finder: app('AleMarco Finder', 'https://apps.apple.com/br/app/alemarco-finder/id6795579241', 'com.alemarco.finder', 'ReferenceApplication'),
+  motor: app('AleMarco Motor', 'https://apps.apple.com/br/app/alemarco-motor/id6762020003', 'com.alemarco.motor', 'EducationalApplication'),
+  classics: app('AleMarco Classics', 'https://apps.apple.com/us/app/alemarco-classics/id6751519748', 'com.alemarco.classics', 'EducationalApplication'),
 }
 const work = (type, name, url) => ({ '@type': type, name, url, inLanguage: 'pt-BR', publisher: org })
 const items = {
