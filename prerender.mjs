@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { render, pages, pageUrl, guideUrl } from './dist-ssr/entry-server.js'
+import { render, pages, pageUrl, guideUrl, appFaqs, guides } from './dist-ssr/entry-server.js'
 
 const out = 'docs'
 const site = 'https://alemarcoraridades.com'
@@ -78,6 +78,17 @@ const structuredData = (page) => {
         }]
       : items[page.view]),
   ]
+  const faq = page.guide
+    ? guides.find((g) => g.slug === page.guide)?.[page.lang]?.faq
+    : page.view === 'app'
+      ? ['classics', 'motor', 'finder'].flatMap((k) => appFaqs[k][page.lang].items)
+      : appFaqs[page.view]?.[page.lang]?.items
+  if (faq?.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    })
+  }
   const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
   return `<script type="application/ld+json">${json}</script>`
 }
