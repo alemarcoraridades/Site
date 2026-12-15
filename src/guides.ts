@@ -1451,4 +1451,522 @@ export const guides: Guide[] = [
       }
     },
   },
+  {
+    slug: 'cor-do-para-choque-por-ano',
+    dir: 'gol-quadrado',
+    videoId: 'GbmU3yg5g8k',
+    datePublished: '2026-12-14',
+    pt: {
+      "seoTitle": "Cor do para-choque do Gol quadrado por ano | AleMarco",
+      "title": "Cor do para-choque do Gol quadrado por ano: preto, cinza claro e cinza escuro",
+      "description": "Qual era a cor original do para-choque do Gol quadrado? Veja por ano: pretos de 1987 a 1992, cinza claro em 1993 e 1994 e cinza escuro de 1995 em diante.",
+      "updated": "Publicado em 14 de dezembro de 2026",
+      "intro": [
+        "Todo mundo pergunta: qual é a cor do para-choque dos quadrados? A resposta depende do ano do carro. Neste vídeo curto explico a sequência de cores de fábrica, útil para quem restaura ou avalia um Gol quadrado e quer saber se o para-choque é o original."
+      ],
+      "sections": [
+        {
+          "heading": "O facelift de 1987 e o para-choque envolvente",
+          "paragraphs": [
+            "A partir de 1987 houve o facelift que mudou o exterior dos quadrados. Foi aí que eles passaram a ter o para-choque envolvente."
+          ],
+          "watch": {
+            "seconds": 6,
+            "label": "Ver o trecho do facelift (0:06)"
+          }
+        },
+        {
+          "heading": "Cor do para-choque por ano",
+          "items": [
+            {
+              "name": "A partir de 1987, até a linha de 1992",
+              "text": "Para-choques pretos. Essa cor se estendeu até a linha de 92."
+            },
+            {
+              "name": "1993 e 1994",
+              "text": "Para-choque cinza claro."
+            },
+            {
+              "name": "1995 em diante",
+              "text": "Para-choque cinza escuro. É o caso de Saveiro, Parati Surf, Parati CL e GL, entre outros."
+            }
+          ],
+          "watch": {
+            "seconds": 11,
+            "label": "Ver a sequência de cores (0:11)"
+          }
+        },
+        {
+          "heading": "Por que isso importa na avaliação",
+          "paragraphs": [
+            "A cor do para-choque é um dos itens que ajudam a confirmar se o carro está com as peças originais do ano. Um Gol 1993 com para-choque preto, por exemplo, merece uma conferência a mais.",
+            "Isso entra na avaliação de originalidade, junto com a estrutura, a pintura e as calafetações."
+          ]
+        },
+        {
+          "heading": "Capítulos do vídeo",
+          "chapters": [
+            {
+              "seconds": 0,
+              "label": "A pergunta: cor do para-choque"
+            },
+            {
+              "seconds": 6,
+              "label": "O facelift de 1987"
+            },
+            {
+              "seconds": 11,
+              "label": "Pretos até a linha 92"
+            },
+            {
+              "seconds": 24,
+              "label": "1993 e 1994: cinza claro"
+            },
+            {
+              "seconds": 34,
+              "label": "1995 em diante: cinza escuro"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Qual é a cor original do para-choque do Gol quadrado?",
+          "a": "Depende do ano. De 1987 até a linha de 1992, preto. Em 1993 e 1994, cinza claro. De 1995 em diante, cinza escuro."
+        },
+        {
+          "q": "Desde quando o Gol quadrado tem para-choque envolvente?",
+          "a": "A partir de 1987, com o facelift que mudou o exterior dos quadrados."
+        },
+        {
+          "q": "O para-choque do Gol 1993 e 1994 é de qual cor?",
+          "a": "Cinza claro."
+        },
+        {
+          "q": "Qual é a cor do para-choque a partir de 1995?",
+          "a": "Cinza escuro, como nas Saveiros e nas Paratis Surf, CL e GL."
+        }
+      ],
+      "offers": {
+        "heading": "Vai avaliar um Gol quadrado? Confira o que é original",
+        "cards": [
+          {
+            "title": "AleMarco Classics",
+            "text": "Avalie antes de comprar. Fluxo guiado passo a passo, score automático, relatório completo em PDF e funcionamento offline. A primeira avaliação é grátis.",
+            "button": "Baixar o AleMarco Classics",
+            "url": CLASSICS
+          },
+          {
+            "title": "E-book de avaliação",
+            "text": "O guia completo para iniciantes avaliarem carros antigos com segurança.",
+            "button": "Quero avaliar meu próximo carro antigo",
+            "url": EBOOK
+          }
+        ]
+      }
+    },
+    en: {
+      "seoTitle": "Gol quadrado bumper color by year | AleMarco",
+      "title": "Gol quadrado bumper color by year: black, light gray and dark gray",
+      "description": "What was the original bumper color of the square-body Gol? By year: black from 1987 through 1992, light gray in 1993 and 1994, and dark gray from 1995 on.",
+      "updated": "Published on December 14, 2026",
+      "intro": [
+        "Everyone asks: what color is the bumper on the square-body cars? The answer depends on the year. In this short video I explain the factory color sequence, useful if you restore or inspect a Gol quadrado and want to know whether the bumper is original."
+      ],
+      "sections": [
+        {
+          "heading": "The 1987 facelift and the wraparound bumper",
+          "paragraphs": [
+            "From 1987 there was a facelift that changed the exterior of the square-body cars. That is when they got the wraparound bumper."
+          ],
+          "watch": {
+            "seconds": 6,
+            "label": "Watch the facelift section (0:06)"
+          }
+        },
+        {
+          "heading": "Bumper color by year",
+          "items": [
+            {
+              "name": "From 1987, through the 1992 line",
+              "text": "Black bumpers. This color ran through the 1992 line."
+            },
+            {
+              "name": "1993 and 1994",
+              "text": "Light gray bumper."
+            },
+            {
+              "name": "1995 onward",
+              "text": "Dark gray bumper. This is the case for the Saveiro, Parati Surf, Parati CL and GL, among others."
+            }
+          ],
+          "watch": {
+            "seconds": 11,
+            "label": "Watch the color sequence (0:11)"
+          }
+        },
+        {
+          "heading": "Why this matters when inspecting",
+          "paragraphs": [
+            "Bumper color is one of the details that help confirm the car still has its year-correct original parts. A 1993 Gol with a black bumper, for example, deserves a closer look.",
+            "It belongs in the originality check, along with the structure, the paint and the seam sealer."
+          ]
+        },
+        {
+          "heading": "Video chapters",
+          "chapters": [
+            {
+              "seconds": 0,
+              "label": "The question: bumper color"
+            },
+            {
+              "seconds": 6,
+              "label": "The 1987 facelift"
+            },
+            {
+              "seconds": 11,
+              "label": "Black through the 1992 line"
+            },
+            {
+              "seconds": 24,
+              "label": "1993 and 1994: light gray"
+            },
+            {
+              "seconds": 34,
+              "label": "1995 onward: dark gray"
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is the original bumper color of the Gol quadrado?",
+          "a": "It depends on the year. Black from 1987 through the 1992 line, light gray in 1993 and 1994, and dark gray from 1995 on."
+        },
+        {
+          "q": "Since when does the Gol quadrado have the wraparound bumper?",
+          "a": "From 1987, with the facelift that changed the exterior of the square-body cars."
+        },
+        {
+          "q": "What color is the 1993 and 1994 Gol bumper?",
+          "a": "Light gray."
+        },
+        {
+          "q": "What color is the bumper from 1995 on?",
+          "a": "Dark gray, as on the Saveiro and the Parati Surf, CL and GL."
+        }
+      ],
+      "offers": {
+        "heading": "About to inspect a Gol quadrado? Check what is original",
+        "cards": [
+          {
+            "title": "AleMarco Classics",
+            "text": "Evaluate before you buy. Step-by-step guided flow, automatic score, full PDF report and offline use. Your first evaluation is free.",
+            "button": "Get AleMarco Classics",
+            "url": CLASSICS
+          },
+          {
+            "title": "Evaluation e-book (Portuguese only)",
+            "text": "The complete guide for beginners to evaluate classic cars with confidence.",
+            "button": "I want to evaluate my next classic car",
+            "url": EBOOK
+          }
+        ]
+      }
+    },
+  },
+  {
+    slug: 'trocar-amortecedor-traseiro',
+    dir: 'gol-quadrado',
+    videoId: 'lhfcgLVVq_E',
+    datePublished: '2026-12-14',
+    pt: {
+      "seoTitle": "Como trocar o amortecedor traseiro do Gol quadrado | AleMarco",
+      "title": "Como trocar o amortecedor traseiro do Gol quadrado: passo a passo",
+      "description": "Passo a passo para trocar o amortecedor traseiro do Gol quadrado: desmontagem, montagem na ordem certa (guarda-pó, mola, batente e anel de apoio) e aperto final.",
+      "updated": "Publicado em 14 de dezembro de 2026",
+      "intro": [
+        "Quer trocar o amortecedor traseiro do seu Gol quadrado? Este guia acompanha o vídeo abaixo e mostra o passo a passo, da desmontagem ao aperto final.",
+        "O vídeo é sem narração, então o texto desta página descreve cada etapa."
+      ],
+      "sections": [
+        {
+          "heading": "O que você vai usar",
+          "items": [
+            {
+              "name": "Macaco",
+              "text": "Para levantar o carro e remover a roda. Por segurança, apoie o carro também em cavaletes antes de trabalhar embaixo dele."
+            },
+            {
+              "name": "Chave de boca 5 e chave estrela 13",
+              "text": "A chave de boca trava a haste e a estrela solta a porca do topo, na torre traseira."
+            },
+            {
+              "name": "Chave de fenda",
+              "text": "Para ajudar a abrir a haste do amortecedor novo na montagem."
+            },
+            {
+              "name": "Vaselina",
+              "text": "Para lubrificar a haste do amortecedor novo."
+            }
+          ]
+        },
+        {
+          "heading": "Desmontagem",
+          "items": [
+            {
+              "name": "1. Afrouxe os parafusos",
+              "text": "Com o carro ainda no chão, afrouxe os parafusos da roda e o parafuso que fixa o amortecedor na base do eixo traseiro."
+            },
+            {
+              "name": "2. Levante o carro e tire a roda",
+              "text": "Levante o carro com o macaco e remova a roda."
+            },
+            {
+              "name": "3. Solte a haste superior",
+              "text": "Solte a fixação da haste superior, na torre traseira. Use a chave de boca 5 para travar a haste e a estrela 13 para soltar a porca. Reserve as peças na ordem de desmontagem, para facilitar a montagem depois."
+            },
+            {
+              "name": "4. Remova o parafuso da base",
+              "text": "Tire o parafuso que fixa a base do amortecedor ao eixo."
+            },
+            {
+              "name": "5. Retire o conjunto",
+              "text": "Remova o amortecedor junto com a mola e o guarda-pó."
+            }
+          ],
+          "watch": {
+            "seconds": 0,
+            "label": "Ver o vídeo"
+          }
+        },
+        {
+          "heading": "Montagem",
+          "items": [
+            {
+              "name": "6. Prepare o amortecedor novo",
+              "text": "Lubrifique a haste do amortecedor novo com vaselina e monte as peças na sequência: guarda-pó, mola, batente e anel de apoio."
+            },
+            {
+              "name": "7. Coloque no eixo",
+              "text": "Posicione o amortecedor no eixo e coloque, provisoriamente, a porca de fixação no topo da haste."
+            },
+            {
+              "name": "8. Fixe a base",
+              "text": "Coloque o parafuso que prende a base do amortecedor ao eixo."
+            },
+            {
+              "name": "9. Abra a haste",
+              "text": "Com a ajuda de uma chave de fenda, abra a haste, empurrando até o fim de curso do amortecedor."
+            },
+            {
+              "name": "10. Monte por cima da torre",
+              "text": "Por cima da torre, monte a borracha, a arruela de apoio e a porca, e dê o aperto."
+            },
+            {
+              "name": "11. Aperto final da base",
+              "text": "Dê o aperto final no parafuso que fixa a base do amortecedor ao eixo."
+            },
+            {
+              "name": "12. Roda no lugar",
+              "text": "Fixe a roda e baixe o carro."
+            }
+          ]
+        },
+        {
+          "heading": "Ordem de montagem do conjunto",
+          "paragraphs": [
+            "Na bancada, antes de instalar, a sequência é: guarda-pó, mola, batente e anel de apoio, com a haste lubrificada com vaselina. Reservar as peças na ordem em que saíram é o que evita dúvida na hora de montar."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Quais ferramentas preciso para trocar o amortecedor traseiro do Gol quadrado?",
+          "a": "Macaco, chave de boca 5, chave estrela 13, chave de fenda e vaselina."
+        },
+        {
+          "q": "Como solto a porca da haste superior do amortecedor?",
+          "a": "Use a chave de boca 5 para travar a haste e a chave estrela 13 para soltar a porca, na fixação da torre traseira."
+        },
+        {
+          "q": "Em que ordem monto as peças do amortecedor novo?",
+          "a": "Guarda-pó, mola, batente e anel de apoio, com a haste lubrificada com vaselina."
+        },
+        {
+          "q": "Preciso lubrificar a haste do amortecedor novo?",
+          "a": "Sim. No vídeo, a haste do amortecedor novo é lubrificada com vaselina antes da montagem."
+        },
+        {
+          "q": "Quando dou o aperto final no parafuso da base?",
+          "a": "Depois de montar por cima da torre a borracha, a arruela de apoio e a porca, e dar o aperto. Só então se faz o aperto final do parafuso da base ao eixo."
+        },
+        {
+          "q": "Este passo a passo vale para o amortecedor dianteiro?",
+          "a": "Não. Este guia é sobre o amortecedor traseiro."
+        }
+      ],
+      "offers": {
+        "heading": "Registre a manutenção do seu clássico",
+        "cards": [
+          {
+            "title": "AleMarco Motor",
+            "text": "Seu painel inteligente para controle de manutenções, diagnósticos e muito mais, com ferramenta de diagnóstico por sintomas.",
+            "button": "Conhecer o AleMarco Motor",
+            "url": MOTOR
+          },
+          {
+            "title": "AleMarco Classics",
+            "text": "Avalie antes de comprar. Fluxo guiado passo a passo, score automático, relatório completo em PDF e funcionamento offline. A primeira avaliação é grátis.",
+            "button": "Baixar o AleMarco Classics",
+            "url": CLASSICS
+          }
+        ]
+      }
+    },
+    en: {
+      "seoTitle": "How to replace the rear shock absorber on the Gol quadrado | AleMarco",
+      "title": "How to replace the rear shock absorber on the Gol quadrado: step by step",
+      "description": "Step-by-step guide to replacing the rear shock absorber on the square-body Gol: removal, reassembly in the right order (dust boot, spring, bump stop and support ring) and final tightening.",
+      "updated": "Published on December 14, 2026",
+      "intro": [
+        "Want to replace the rear shock absorber on your Gol quadrado? This guide goes with the video below and shows the step by step, from removal to final tightening.",
+        "The video has no narration, so the text on this page describes each stage."
+      ],
+      "sections": [
+        {
+          "heading": "What you will use",
+          "items": [
+            {
+              "name": "Jack",
+              "text": "To lift the car and remove the wheel. For safety, also support the car on jack stands before working underneath."
+            },
+            {
+              "name": "5 open-end wrench and 13 box wrench",
+              "text": "The open-end wrench holds the rod and the box wrench loosens the top nut at the rear tower."
+            },
+            {
+              "name": "Flat screwdriver",
+              "text": "To help extend the new shock absorber’s rod during assembly."
+            },
+            {
+              "name": "Petroleum jelly",
+              "text": "To lubricate the new shock absorber’s rod."
+            }
+          ]
+        },
+        {
+          "heading": "Removal",
+          "items": [
+            {
+              "name": "1. Loosen the bolts",
+              "text": "With the car still on the ground, loosen the wheel bolts and the bolt that holds the shock absorber to the base of the rear axle."
+            },
+            {
+              "name": "2. Lift the car and take off the wheel",
+              "text": "Lift the car with the jack and remove the wheel."
+            },
+            {
+              "name": "3. Release the upper rod",
+              "text": "Release the upper rod mount at the rear tower. Use the 5 open-end wrench to hold the rod and the 13 box wrench to loosen the nut. Set the parts aside in the order you removed them, to make reassembly easier."
+            },
+            {
+              "name": "4. Remove the base bolt",
+              "text": "Take out the bolt that holds the shock absorber base to the axle."
+            },
+            {
+              "name": "5. Take out the assembly",
+              "text": "Remove the shock absorber together with the spring and dust boot."
+            }
+          ],
+          "watch": {
+            "seconds": 0,
+            "label": "Watch the video"
+          }
+        },
+        {
+          "heading": "Reassembly",
+          "items": [
+            {
+              "name": "6. Prepare the new shock absorber",
+              "text": "Lubricate the new shock absorber’s rod with petroleum jelly and assemble the parts in this order: dust boot, spring, bump stop and support ring."
+            },
+            {
+              "name": "7. Place it on the axle",
+              "text": "Position the shock absorber on the axle and temporarily fit the retaining nut on top of the rod."
+            },
+            {
+              "name": "8. Secure the base",
+              "text": "Fit the bolt that holds the shock absorber base to the axle."
+            },
+            {
+              "name": "9. Extend the rod",
+              "text": "Using a flat screwdriver, extend the rod by pushing it to the shock absorber’s end of travel."
+            },
+            {
+              "name": "10. Assemble over the tower",
+              "text": "Over the tower, fit the rubber, the support washer and the nut, and tighten."
+            },
+            {
+              "name": "11. Final tightening of the base",
+              "text": "Do the final tightening of the bolt that secures the shock absorber base to the axle."
+            },
+            {
+              "name": "12. Wheel back on",
+              "text": "Fit the wheel and lower the car."
+            }
+          ]
+        },
+        {
+          "heading": "Assembly order of the unit",
+          "paragraphs": [
+            "Before installing, the sequence is: dust boot, spring, bump stop and support ring, with the rod lubricated with petroleum jelly. Setting the parts aside in the order they came off avoids doubt at reassembly."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What tools do I need to replace the rear shock absorber on a Gol quadrado?",
+          "a": "A jack, a 5 open-end wrench, a 13 box wrench, a flat screwdriver and petroleum jelly."
+        },
+        {
+          "q": "How do I loosen the nut on the upper rod?",
+          "a": "Use the 5 open-end wrench to hold the rod and the 13 box wrench to loosen the nut, at the rear tower mount."
+        },
+        {
+          "q": "In what order do I assemble the new shock absorber’s parts?",
+          "a": "Dust boot, spring, bump stop and support ring, with the rod lubricated with petroleum jelly."
+        },
+        {
+          "q": "Do I need to lubricate the new shock absorber’s rod?",
+          "a": "Yes. In the video, the new rod is lubricated with petroleum jelly before assembly."
+        },
+        {
+          "q": "When do I do the final tightening of the base bolt?",
+          "a": "After fitting the rubber, support washer and nut over the tower and tightening. Only then do the final tightening of the base bolt to the axle."
+        },
+        {
+          "q": "Does this procedure apply to the front shock absorber?",
+          "a": "No. This guide is about the rear shock absorber."
+        }
+      ],
+      "offers": {
+        "heading": "Log your classic’s maintenance",
+        "cards": [
+          {
+            "title": "AleMarco Motor",
+            "text": "Your smart dashboard for maintenance control, diagnostics and more, with a symptom-based diagnostic tool. App in Portuguese only.",
+            "button": "Meet AleMarco Motor",
+            "url": MOTOR
+          },
+          {
+            "title": "AleMarco Classics",
+            "text": "Evaluate before you buy. Step-by-step guided flow, automatic score, full PDF report and offline use. Your first evaluation is free.",
+            "button": "Get AleMarco Classics",
+            "url": CLASSICS
+          }
+        ]
+      }
+    },
+  },
 ]

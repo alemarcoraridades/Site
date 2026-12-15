@@ -2302,6 +2302,22 @@ function App({ path = '/' }: { path?: string }) {
                 {language === 'pt' ? 'Guia: carro pesado na partida ou que não liga' : 'Guide: car cranks slowly or won’t start'}
               </a>
 
+              <a
+                href={guideUrl(language, 'cor-do-para-choque-por-ano')}
+                className="block text-sm mb-2"
+                style={{ color: '#CCCCCC', fontFamily: 'Lato, Arial, sans-serif' }}
+              >
+                {language === 'pt' ? 'Guia: cor do para-choque do Gol quadrado por ano' : 'Guide: Gol quadrado bumper color by year'}
+              </a>
+
+              <a
+                href={guideUrl(language, 'trocar-amortecedor-traseiro')}
+                className="block text-sm mb-2"
+                style={{ color: '#CCCCCC', fontFamily: 'Lato, Arial, sans-serif' }}
+              >
+                {language === 'pt' ? 'Guia: trocar o amortecedor traseiro do Gol quadrado' : 'Guide: replace the Gol quadrado rear shock absorber'}
+              </a>
+
               <a href={language === "en" ? "/privacidade_en.html" : "/privacidade.html"}
               className="text-sm mb-2" target= "_blank" rel="noopener noreferrer"
               style={{
