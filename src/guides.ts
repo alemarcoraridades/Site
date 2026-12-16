@@ -277,9 +277,9 @@ export const guides: Guide[] = [
     videoId: 'hyTPykZVRsY',
     datePublished: '2026-12-06',
     pt: {
-      "seoTitle": "Carro falhando na lenta e ao acelerar | AleMarco",
+      "seoTitle": "Carro falhando na marcha lenta e ao acelerar | AleMarco",
       "title": "Carro a carburador falhando na marcha lenta e ao acelerar: diagnóstico passo a passo",
-      "description": "Diagnóstico básico para carro a carburador que falha na marcha lenta ou ao acelerar: mangueiras de vácuo, velas, cabos e regulagem da lenta.",
+      "description": "Carro falhando na marcha lenta ou ao acelerar? Veja o que verificar em carro a carburador: mangueiras de vácuo, velas, cabos e regulagem da lenta.",
       "updated": "Publicado em 6 de dezembro de 2026",
       "intro": [
         "Seu carro não dá marcha lenta? Neste vídeo mostro um diagnóstico básico de falhas no funcionamento do motor e na marcha lenta, que qualquer pessoa pode fazer. Você pode estar achando que o problema é só o carburador, mas existe uma sequência importante de verificações.",
@@ -1155,9 +1155,9 @@ export const guides: Guide[] = [
     videoId: 'dvEPy3nGRO8',
     datePublished: '2026-12-07',
     pt: {
-      "seoTitle": "Carro pesado na partida ou não liga: diagnóstico | AleMarco",
-      "title": "Carro pesado na partida ou que não liga: como diagnosticar o motor de arranque",
-      "description": "Carro que não vira na partida e parece bateria? Veja a ordem de testes: bateria, conexões e fiação, motor de arranque, automático e parte interna.",
+      "seoTitle": "Carro pesado para ligar: o que pode ser? | AleMarco",
+      "title": "Carro pesado na partida ou que não liga: o que pode ser e como diagnosticar",
+      "description": "Partida pesada ou carro que não vira: o que pode ser? Veja a ordem de testes: bateria, conexões e fiação, motor de arranque, automático e parte interna.",
       "updated": "Publicado em 7 de dezembro de 2026",
       "intro": [
         "Seu carro está pesado na partida ou não liga, e parece problema de bateria? Neste vídeo curto mostro como investiguei um Gol que não virava, seguindo uma ordem de testes em vez de chutar a peça.",
@@ -1264,6 +1264,10 @@ export const guides: Guide[] = [
       ],
       "faq": [
         {
+          "q": "Partida pesada: o que pode ser?",
+          "a": "No vídeo, a partida pesada parecia bateria, mas não era. A ordem de teste foi: bateria, conexões e fiação, motor de arranque no lugar e, por fim, o automático e a parte interna (bobina e escovas). O defeito estava na parte interna do motor de arranque."
+        },
+        {
           "q": "Meu carro está pesado na partida. Pode ser só a bateria?",
           "a": "Pode, mas nem sempre. No vídeo parecia bateria e não era: depois da bateria, testei as conexões, a fiação e o motor de arranque."
         },
@@ -1303,7 +1307,7 @@ export const guides: Guide[] = [
       }
     },
     en: {
-      "seoTitle": "Car cranks slowly or won’t start: diagnosis | AleMarco",
+      "seoTitle": "Slow to start car: what could it be? | AleMarco",
       "title": "Car cranks slowly or won’t start: how to diagnose the starter motor",
       "description": "Car won’t crank and looks like the battery? Follow the test order: battery, connections and wiring, starter motor, solenoid and internals.",
       "updated": "Published on December 7, 2026",
