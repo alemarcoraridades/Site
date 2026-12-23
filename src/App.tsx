@@ -23,6 +23,8 @@ import fonts from './styles/fonts';
 import './styles/typography.css';
 import { parsePath, pageUrl, guideUrl, type View } from './seo';
 import AppFaq from './AppFaq';
+import { guides } from './guides';
+import { hubUrl } from './hub';
 
 
 
@@ -2150,6 +2152,34 @@ function App({ path = '/' }: { path?: string }) {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Guias */}
+      <section id="guias" className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold mb-3 text-center" style={{ color: '#FFFFFF', fontFamily: '"DM Serif Display", Georgia, serif' }}>
+            {language === 'pt' ? 'Guias para carros clássicos' : 'Classic car guides'}
+          </h2>
+          <div className="w-16 h-1 mx-auto mb-4" style={{ backgroundColor: '#F7A600' }} />
+          <p className="text-center mb-10 max-w-2xl mx-auto" style={{ color: '#CCCCCC', fontFamily: 'Lato, Arial, sans-serif', lineHeight: 1.7 }}>
+            {language === 'pt'
+              ? 'Vídeos do canal com o passo a passo em texto: avaliação, originalidade, manutenção e diagnóstico do motor.'
+              : 'Videos from the channel with a written step by step: inspection, originality, maintenance and engine diagnosis.'}
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {guides.map((g) => (
+              <a key={g.slug} href={guideUrl(language, g.slug)} className="block p-5 rounded-lg" style={{ backgroundColor: '#1A1F26', border: '1px solid rgba(247, 166, 0, 0.2)' }}>
+                <h3 className="text-lg font-bold mb-2" style={{ color: '#FFFFFF', fontFamily: 'Lato, Arial, sans-serif' }}>{g[language].title}</h3>
+                <p style={{ color: '#CCCCCC', fontFamily: 'Lato, Arial, sans-serif', lineHeight: 1.6 }}>{g[language].description}</p>
+              </a>
+            ))}
+          </div>
+          <p className="text-center mt-8">
+            <a href={hubUrl(language, 'gol-quadrado')} style={{ color: '#F7A600', fontFamily: 'Lato, Arial, sans-serif' }}>
+              {language === 'pt' ? 'Ver todos os guias do Gol quadrado' : 'See all Gol quadrado guides'}
+            </a>
+          </p>
         </div>
       </section>
 

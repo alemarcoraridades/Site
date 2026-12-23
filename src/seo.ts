@@ -1,4 +1,5 @@
 import { guides } from './guides'
+import { hubs, hubUrl } from './hub'
 
 export type Lang = 'pt' | 'en'
 export type View = 'home' | 'app' | 'finder' | 'motor' | 'classics' | 'ebook' | 'audiobook'
@@ -55,19 +56,22 @@ export const guideUrl = (lang: Lang, slug: string) => {
   return `/${lang === 'en' ? 'en/' : ''}${dir}/${slug}/`
 }
 
-export const parsePath = (path: string): { lang: Lang; view: View; guide: string | null } => {
+export const parsePath = (path: string): { lang: Lang; view: View; guide: string | null; hub: string | null } => {
   const parts = path.split('/').filter((p) => p && p !== 'index.html')
   const lang: Lang = parts[0] === 'en' ? 'en' : 'pt'
   const rest = lang === 'en' ? parts.slice(1) : parts
   if (guides.some((g) => g.dir === rest[0] && g.slug === rest[1])) {
-    return { lang, view: 'home', guide: rest[1] }
+    return { lang, view: 'home', guide: rest[1], hub: null }
+  }
+  if (rest.length === 1 && hubs.some((h) => h.slug === rest[0])) {
+    return { lang, view: 'home', guide: null, hub: rest[0] }
   }
   const slug = rest[0] ?? ''
   const view = (Object.keys(slugs) as View[]).find((v) => slugs[v] === slug) ?? 'home'
-  return { lang, view, guide: null }
+  return { lang, view, guide: null, hub: null }
 }
 
-type Page = { lang: Lang; view: View; guide?: string; path: string; title: string; description: string; headline?: string; datePublished?: string; image?: string }
+type Page = { lang: Lang; view: View; guide?: string; hub?: string; path: string; title: string; description: string; headline?: string; datePublished?: string; image?: string }
 
 export const pages: Page[] = [
   ...(['pt', 'en'] as Lang[]).flatMap((lang) =>
@@ -77,6 +81,16 @@ export const pages: Page[] = [
       path: pageUrl(lang, view),
       title: meta[view][lang][0],
       description: meta[view][lang][1],
+    })),
+  ),
+  ...(['pt', 'en'] as Lang[]).flatMap((lang) =>
+    hubs.map((h) => ({
+      lang,
+      view: 'home' as View,
+      hub: h.slug,
+      path: hubUrl(lang, h.slug),
+      title: h[lang].seoTitle,
+      description: h[lang].description,
     })),
   ),
   ...(['pt', 'en'] as Lang[]).flatMap((lang) =>

@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { render, pages, pageUrl, guideUrl, appFaqs, guides } from './dist-ssr/entry-server.js'
+import { render, pages, pageUrl, guideUrl, appFaqs, guides, hubs, hubUrl } from './dist-ssr/entry-server.js'
 
 const out = 'docs'
 const site = 'https://alemarcoraridades.com'
@@ -66,7 +66,22 @@ const structuredData = (page) => {
       inLanguage: page.lang === 'en' ? 'en' : 'pt-BR',
       publisher: org,
     },
-    ...(page.guide
+    ...(page.hub
+      ? [{
+          '@type': 'CollectionPage',
+          name: page.title,
+          description: page.description,
+          url: site + page.path,
+          inLanguage: page.lang === 'en' ? 'en' : 'pt-BR',
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: hubs
+              .find((h) => h.slug === page.hub)[page.lang]
+              .groups.flatMap((g) => g.slugs)
+              .map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: site + guideUrl(page.lang, s), name: guides.find((x) => x.slug === s)[page.lang].title })),
+          },
+        }]
+      : page.guide
       ? [{
           '@type': 'Article',
           headline: page.headline,
@@ -116,7 +131,7 @@ for (const page of pages) {
   }
 
   const alternates = [['pt-BR', 'pt'], ['en', 'en'], ['x-default', 'pt']]
-    .map(([code, lang]) => `<link rel="alternate" hreflang="${code}" href="${site}${page.guide ? guideUrl(lang, page.guide) : pageUrl(lang, page.view)}" />`)
+    .map(([code, lang]) => `<link rel="alternate" hreflang="${code}" href="${site}${page.guide ? guideUrl(lang, page.guide) : page.hub ? hubUrl(lang, page.hub) : pageUrl(lang, page.view)}" />`)
     .join('\n    ')
   html = html.replace('</head>', () => `  ${alternates}\n    ${structuredData(page)}\n  </head>`)
   html = html.replace(marker, () => `<div id="root">${render(page.path)}</div>`)
